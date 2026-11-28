@@ -14,3 +14,4 @@ Old_Data/
 .local-json-backups/
 docs/
 Prompt/
+.env

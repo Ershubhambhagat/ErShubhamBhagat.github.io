@@ -23,11 +23,11 @@
     "// isSample: true marks example content; the section then shows a notice."
   ],
   "schemaVersion": 1,
-  "sampleData": true,
+  "sampleData": false,
   "section": {
     "enabled": true,
     "title": "Experience",
-    "subtitle": "Professional and freelance work. Both records are examples that show every field; replace them with real roles.",
+    "subtitle": "Professional experience at Cognizant across .NET Core APIs, SQL Server, data governance automation, and data quality.",
     "layout": "timeline",
     "sortOrder": "newest-first",
     "showSearch": true,
@@ -40,83 +40,99 @@
   "experiences": [
     {
       "id": "exp-001",
-      "isSample": true,
-      "role": "Example — Freelance web developer",
+      "isSample": false,
+      "role": "Application Developer — DG Automation (IT-D&A)",
       "company": {
-        "name": "Independent (example record)",
+        "name": "Cognizant Technology",
         "website": "",
         "logo": "",
-        "location": ""
+        "location": "Kolkata, India"
       },
-      "employmentType": "Freelance",
-      "workArrangement": "Remote",
-      "location": "Bihar, India",
-      "startDate": "2024-01",
+      "employmentType": "Full-time",
+      "workArrangement": "Hybrid",
+      "location": "Kolkata, India",
+      "startDate": "2022-04",
       "endDate": null,
       "current": true,
-      "shortDescription": "Example record: building responsive interfaces with React and JavaScript.",
-      "description": "Example record shipped with the template. Replace it with a real role: employer, dates, responsibilities and achievements. Nothing in this record describes a real engagement.",
+      "shortDescription": "Building ASP.NET Core APIs, SQL objects, and automated telemetry capture for Data Governance.",
+      "description": "Working on the DG Automation (IT-D&A) initiative at Cognizant to automate real-time telemetry and data capture from online and offline sources so data governance scales with growing data volume.",
       "responsibilities": [
-        "Building responsive interfaces with React, JavaScript and CSS.",
-        "Implementing server-side features with .NET Core and SQL Server."
+        "Interacting with stakeholders to gather requirements and translate them into software features and programs.",
+        "Designing and creating SQL database objects and developing .NET / ASP.NET Core Web APIs.",
+        "Integrating WCF services for reliable communication across distributed systems.",
+        "Collaborating with cross-functional teams in an Agile setup to maintain data integrity.",
+        "Handling unit testing, bug fixing, and environment deployments."
       ],
       "achievements": [
-        "Sample achievement: describe a result with a number, e.g. cut a manual process from hours to minutes.",
-        "Sample achievement: name something you shipped or improved."
+        "Enabled automated capture of real-time telemetry data across online and offline sources to overcome staffing bottlenecks under growing data volumes."
       ],
       "skills": [
-        "React",
-        "JavaScript",
-        "CSS",
+        "C#",
+        "ASP.NET Core",
         ".NET Core",
-        "SQL Server"
+        "Web API",
+        "SQL Server",
+        "WCF",
+        "Agile",
+        "Git",
+        "Postman",
+        "Swagger"
       ],
       "relatedSkillIds": [
         "skill-002",
         "skill-003",
-        "skill-004",
-        "skill-006"
+        "skill-008",
+        "skill-009"
       ],
-      "relatedProjectIds": [
-        "project-001"
-      ],
+      "relatedProjectIds": [],
       "featured": true,
       "order": 1,
       "enabled": true
     },
     {
       "id": "exp-002",
-      "isSample": true,
-      "role": "Example — Junior developer",
+      "isSample": false,
+      "role": "Application Developer — Data Governance (CIO)",
       "company": {
-        "name": "Example Company",
+        "name": "Cognizant Technology",
         "website": "",
         "logo": "",
-        "location": ""
+        "location": "Kolkata, India"
       },
       "employmentType": "Full-time",
-      "workArrangement": "On-site",
-      "location": "Bihar, India",
-      "startDate": "2022-06",
-      "endDate": "2023-12",
+      "workArrangement": "Hybrid",
+      "location": "Kolkata, India",
+      "startDate": "2021-11",
+      "endDate": "2022-03",
       "current": false,
-      "shortDescription": "Example record: maintained an internal web application.",
-      "description": "Example record shipped with the template. It is here to show the layout, not to claim employment.",
+      "shortDescription": "Supported data profiling, data quality checks, and foundational .NET and SQL workflows.",
+      "description": "Started at Cognizant on Data Governance (CIO) and core application development, focusing on low-touch data profiling to inspect source data structure, quality rules, and key attributes.",
       "responsibilities": [
-        "Maintaining an internal web application.",
-        "Writing SQL queries and stored procedures."
+        "Performing data profiling across source datasets to summarize datatypes, recurring patterns, lengths, and min/max values.",
+        "Checking data completeness, uniqueness, and conformity to surface critical attributes.",
+        "Working with .NET, SQL Server, scripting, and enterprise tooling across team workflows."
       ],
       "achievements": [
-        "Sample achievement: describe a result with a number, e.g. cut a manual process from hours to minutes.",
-        "Sample achievement: name something you shipped or improved."
+        "Delivered low-touch data profiling summaries that helped teams spot critical attributes and data quality gaps early."
       ],
       "skills": [
+        ".NET",
+        "C#",
+        "SQL Server",
+        "Python",
         "JavaScript",
-        "SQL Server"
+        "Microsoft Azure",
+        "Microsoft Power Automate",
+        "ServiceNow",
+        "Informatica"
       ],
       "relatedSkillIds": [
         "skill-003",
-        "skill-006"
+        "skill-004",
+        "skill-005",
+        "skill-007",
+        "skill-011",
+        "skill-014"
       ],
       "relatedProjectIds": [],
       "featured": false,
