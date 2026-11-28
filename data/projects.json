@@ -37,6 +37,7 @@
     "defaultSort": "manual",
     "projectsPerPage": 9
   },
+  
   "categories": [
     {
       "id": "web-applications",
@@ -45,215 +46,629 @@
       "enabled": true
     },
     {
-      "id": "iot",
-      "name": "IoT & hardware",
+      "id": "developer-tools",
+      "name": "Developer tools & utilities",
       "order": 2,
       "enabled": true
     },
     {
-      "id": "developer-tools",
-      "name": "Developer tools",
+      "id": "backend-apis",
+      "name": "Backend & APIs",
       "order": 3,
+      "enabled": true
+    },
+    {
+      "id": "iot",
+      "name": "IoT & hardware",
+      "order": 4,
       "enabled": true
     }
   ],
   "projects": [
-    {
-      "id": "project-001",
-      "isSample": false,
-      "title": "Student Management System",
-      "shortDescription": "Sanjivani Library is a self-study center where students pay monthly fees to occupy assigned seats. This app manages the full student lifecycle:",
-      "description": "This app manages the full student lifecycle:\n\nStudent self-registration with ID card photo upload\nAdmin approval queue (account approval + ID card review — independently)\nSeat assignment during approval\nDaily attendance check-in / check-out\nMonthly payment tracking and receipt generation\nPush notifications and email notifications\nPublic website with dynamic content managed by admin",
-      "categoryId": "web-applications",
-      "coverImage": "https://firebasestorage.googleapis.com/v0/b/sanjivanilibraryfree-aa8fb.firebasestorage.app/o/gallery%2F1794717042533_gwn29o.jpg?alt=media&token=e08a4fb6-f558-4f7c-b2aa-18e2a7c366c7",
-      "imageAlt": "https://firebasestorage.googleapis.com/v0/b/sanjivanilibraryfree-aa8fb.firebasestorage.app/o/gallery%2F1794717042533_gwn29o.jpg?alt=media&token=e08a4fb6-f558-4f7c-b2aa-18e2a7c366c7",
-      "gallery": [
-        {},
-        {}
-      ],
-      "technologies": [
-        "Next.js (App Router)",
-        "JavaScript (not TypeScript),",
-        "React,",
-        "Tailwind CSS + shadcn/ui,",
-        "Firebase Firestore,",
-        "Firebase Auth (Email/Password)\t,",
-        "Firebase Storage,",
-        "Vercel,",
-        "Resend (optional, feature-flagged),",
-        "Recharts",
-        "PDF + jspdf-autotable,",
-        "date-fns,",
-        "Lucide React,",
-        "PapaParse,",
-        "qrcode.react,",
-        "react-big-calendar,",
-        "next-themes"
-      ],
-      "relatedSkillIds": [],
-      "role": "Developer",
-      "contributions": [
-        "Designed the relational schema for students, courses and marks.",
-        "Built the record forms with server-side validation.",
-        "Added result lookup by roll number and a printable report."
-      ],
-      "links": {},
-      "status": "completed",
-      "featured": true,
-      "startDate": "2025-10",
-      "endDate": "2025-12",
-      "order": 1,
-      "enabled": true
-    },
+{
+  "id": "project-001",
+  "isSample": false,
+  "title": "Sanjivani Library Management System",
+  "shortDescription": "Mobile-first self-study center management platform and public portal built with Next.js and Firebase under Spark free-tier read limits.",
+  "description": "Full-stack self-study center management system and dynamic public website built for Sanjivani Library, tailored for mobile-first users. It manages student registration, independent account and ID card approval queues with re-upload support, time-slot seat allocation, daily attendance check-in/check-out, study hours and stopwatch tracking, monthly payment records with PDF receipt generation, push/email notifications, a dynamic registration form builder, content caching to stay within free-tier Firestore quotas, and data retention/cleanup workflows that keep financial records protected.",
+  "categoryId": "web-applications",
+  "coverImage": "https://firebasestorage.googleapis.com/v0/b/sanjivanilibraryfree-aa8fb.firebasestorage.app/o/gallery%2F1794717042533_gwn29o.jpg?alt=media&token=e08a4fb6-f558-4f7c-b2aa-18e2a7c366c7",
+  "imageAlt": "Sanjivani Library self-study center management platform preview",
+  "gallery": [],
+  "technologies": [
+    "Next.js",
+    "React",
+    "JavaScript",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Firebase Firestore",
+    "Firebase Auth",
+    "Firebase Storage",
+    "Vercel",
+    "Resend",
+    "Recharts",
+    "jsPDF",
+    "date-fns",
+    "Lucide React",
+    "PapaParse",
+    "qrcode.react",
+    "react-big-calendar",
+    "next-themes"
+  ],
+  "relatedSkillIds": [
+    "skill-001",
+    "skill-004",
+    "skill-007",
+    "skill-010",
+    "skill-012"
+  ],
+  "role": "Developer",
+  "contributions": [
+    "Built student registration, independent ID card approval/resubmission flows, seat slot availability checks, attendance tracking, study hours/stopwatch views, and payment receipt generation.",
+    "Implemented single-document content caching with localStorage versioning, client-side image compression, and Firestore security rules to stay within Firebase Spark free-tier limits.",
+    "Developed admin tools for approvals, dynamic registration form configuration, content publishing, retention/anonymization lifecycle management, and user cleanup."
+  ],
+  "links": {
+    "liveDemo": "https://sanjivanilibrarysangrampur.vercel.app/",
+    "sourceCode": "",
+    "documentation": ""
+  },
+  "status": "in-progress",
+  "featured": true,
+  "startDate": "2025-10",
+  "endDate": "2026-12",
+  "order": 1,
+  "enabled": true
+},
     {
       "id": "project-002",
-      "isSample": true,
-      "title": "Water Billing System",
-      "shortDescription": "Billing and payment tracking for a water supply office.",
-      "description": "A billing application that issues water bills from meter readings, records payments and lists outstanding balances per connection.",
-      "categoryId": "web-applications",
-      "coverImage": "",
-      "imageAlt": "",
-      "gallery": [],
-      "technologies": [
-        "C#",
-        ".NET Core",
-        "SQL Server"
-      ],
-      "relatedSkillIds": [],
-      "role": "Developer",
-      "contributions": [
-        "Modelled connections, tariff slabs and monthly readings.",
-        "Generated bills and tracked partial payments.",
-        "Added an outstanding-balance report by area."
-      ],
-      "links": {},
-      "status": "completed",
-      "featured": true,
-      "startDate": "2023-08",
-      "endDate": "2023-12",
-      "order": 2,
-      "enabled": true
-    },
-    {
-      "id": "project-003",
-      "isSample": true,
-      "title": "Auto Street Light Control",
-      "shortDescription": "Street lights that switch on at dusk and off at dawn.",
-      "description": "An Arduino prototype that uses a light sensor to switch street lights automatically, with a manual override and a delay to avoid flicker.",
-      "categoryId": "iot",
-      "coverImage": "",
-      "imageAlt": "",
-      "gallery": [],
-      "technologies": [
-        "Arduino",
-        "C++",
-        "LDR sensor"
-      ],
-      "relatedSkillIds": [],
-      "role": "Developer",
-      "contributions": [
-        "Wired the light sensor and relay module.",
-        "Wrote the threshold logic with hysteresis.",
-        "Tested the override switch and power failure behaviour."
-      ],
-      "links": {},
-      "status": "completed",
-      "featured": false,
-      "startDate": "2022-09",
-      "endDate": "2022-12",
-      "order": 3,
-      "enabled": true
-    },
-    {
-      "id": "project-004",
-      "isSample": true,
-      "title": "Smart Car Parking System",
-      "shortDescription": "Slot detection and an availability display for a small car park.",
-      "description": "A prototype that detects free parking slots with sensors and shows the count at the entrance, so drivers do not enter a full lot.",
-      "categoryId": "iot",
-      "coverImage": "",
-      "imageAlt": "",
-      "gallery": [],
-      "technologies": [
-        "Arduino",
-        "C++",
-        "IR sensors"
-      ],
-      "relatedSkillIds": [],
-      "role": "Developer",
-      "contributions": [
-        "Placed IR sensors per slot and debounced the readings.",
-        "Built the entrance display logic.",
-        "Documented the wiring for a rebuild."
-      ],
-      "links": {},
-      "status": "completed",
-      "featured": false,
-      "startDate": "2022-06",
-      "endDate": "2022-09",
-      "order": 4,
-      "enabled": true
-    },
-    {
-      "id": "project-005",
-      "isSample": true,
-      "title": "Room Light Automation (IoT)",
-      "shortDescription": "Phone-controlled room lighting over Wi-Fi.",
-      "description": "An IoT prototype that switches room lights from a phone over the local network, with a schedule and a physical switch fallback.",
-      "categoryId": "iot",
-      "coverImage": "",
-      "imageAlt": "",
-      "gallery": [],
-      "technologies": [
-        "Arduino",
-        "ESP8266",
-        "C++"
-      ],
-      "relatedSkillIds": [],
-      "role": "Developer",
-      "contributions": [
-        "Connected the relay board to an ESP8266.",
-        "Built a small web control page served by the board.",
-        "Kept a physical switch working when the network is down."
-      ],
-      "links": {},
-      "status": "completed",
-      "featured": false,
-      "startDate": "2023-02",
-      "endDate": "2023-04",
-      "order": 5,
-      "enabled": true
-    },
-    {
-      "id": "project-006",
-      "isSample": true,
-      "title": "Walk API",
-      "shortDescription": "A small REST API for walking distance and daily goals.",
-      "description": "A REST API that stores walks, sums daily distance and returns progress against a goal. Used to practise API design, validation and pagination.",
+      "isSample": false,
+      "title": "Postgres DB Local Browse",
+      "shortDescription": "Offline browser tool to view, search, and inspect PostgreSQL JSON table exports.",
+      "description": "A local-only web tool that lets you drag and drop exported PostgreSQL JSON files to search rows, filter data, and explore table relationships in the browser without setting up a server or database.",
       "categoryId": "developer-tools",
       "coverImage": "",
       "imageAlt": "",
       "gallery": [],
       "technologies": [
-        ".NET Core",
-        "C#",
-        "SQL Server"
+        "HTML",
+        "JavaScript",
+        "PostgreSQL"
       ],
-      "relatedSkillIds": [],
+      "relatedSkillIds": [
+        "skill-004",
+        "skill-013",
+        "skill-019"
+      ],
       "role": "Developer",
       "contributions": [
-        "Designed the endpoints and request validation.",
-        "Added daily aggregation queries.",
-        "Wrote the API documentation."
+        "Built a browser-based viewer for local PostgreSQL JSON exports with search, filtering, and relationship inspection."
       ],
-      "links": {},
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/Postgres_DB_Local_Browse",
+        "live": "https://rawcdn.githack.com/Ershubhambhagat/Postgres_DB_Local_Browse/a8750f722c35a0dc09ad15198dfd15ff9275e5bb/Index.html",
+        "documentation": "https://github.com/Ershubhambhagat/Postgres_DB_Local_Browse#readme"
+      },
+      "status": "completed",
+      "featured": true,
+      "startDate": "2026-07",
+      "endDate": "2026-07",
+      "order": 2,
+      "enabled": true
+    },
+    {
+      "id": "project-003",
+      "isSample": false,
+      "title": "AI Invoice Extractor",
+      "shortDescription": "Python tool that extracts and processes data from invoice documents using AI.",
+      "description": "A Python application that reads invoice files and uses AI to pull out structured details automatically, helping reduce manual data entry.",
+      "categoryId": "developer-tools",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "Python"
+      ],
+      "relatedSkillIds": [
+        "skill-005"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Built the Python pipeline to extract and process invoice information."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/AI_Invoice_Extractor",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/AI_Invoice_Extractor#readme"
+      },
       "status": "completed",
       "featured": false,
-      "startDate": "2024-05",
-      "endDate": "2024-08",
+      "startDate": "2026-06",
+      "endDate": "2026-06",
+      "order": 3,
+      "enabled": true
+    },
+    {
+      "id": "project-004",
+      "isSample": false,
+      "title": "Auto Crop Tools",
+      "shortDescription": "Browser tool that auto-crops documents, receipts, and photos locally.",
+      "description": "A client-side web tool that crops documents, receipts, and photos directly in the browser without uploading files to a server, using OpenCV.js for edge detection and jsPDF for PDF export.",
+      "categoryId": "developer-tools",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "OpenCV.js",
+        "jsPDF"
+      ],
+      "relatedSkillIds": [
+        "skill-004",
+        "skill-006",
+        "skill-013"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Implemented local browser image cropping, edge detection, and PDF export."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/auto-crop-tools",
+        "live": "https://auto-crop-tools.vercel.app",
+        "documentation": "https://github.com/Ershubhambhagat/auto-crop-tools#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2026-02",
+      "endDate": "2026-02",
+      "order": 4,
+      "enabled": true
+    },
+    {
+      "id": "project-005",
+      "isSample": false,
+      "title": "Restaurants API",
+      "shortDescription": "C# backend API built for restaurant data and operations.",
+      "description": "A C# API project designed to manage and serve restaurant-related data and operations through clean endpoints.",
+      "categoryId": "backend-apis",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "C#",
+        ".NET"
+      ],
+      "relatedSkillIds": [
+        "skill-002",
+        "skill-008",
+        "skill-009"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Built API models and endpoints in C# for restaurant workflows."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/Restaurants_API",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/Restaurants_API#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2025-04",
+      "endDate": "2025-07",
+      "order": 5,
+      "enabled": true
+    },
+    {
+      "id": "project-006",
+      "isSample": false,
+      "title": "Motor Control Using ESP8266",
+      "shortDescription": "Wi-Fi motor controller on ESP8266 with a browser control page and timers.",
+      "description": "An ESP8266 project that creates a local Wi-Fi network and hosts a browser page so you can start or stop a water tank motor, use preset timers, and restrict custom runtimes with a login.",
+      "categoryId": "iot",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "ESP8266",
+        "C++",
+        "Arduino",
+        "HTML",
+        "JavaScript"
+      ],
+      "relatedSkillIds": [
+        "skill-004",
+        "skill-013",
+        "skill-015",
+        "skill-016"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Set up ESP8266 Wi-Fi hosting, motor timing controls, and a browser control interface."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/Motor-Control-Using-ESP8266",
+        "live": "https://raw.githack.com/Ershubhambhagat/Motor-Control-Using-ESP8266/663d9f166647d9df335be3704d02bba6ebe92809/Code/Motor_Control_code/Motor.html",
+        "documentation": "https://github.com/Ershubhambhagat/Motor-Control-Using-ESP8266#readme"
+      },
+      "status": "completed",
+      "featured": true,
+      "startDate": "2024-09",
+      "endDate": "2024-10",
       "order": 6,
+      "enabled": true
+    },
+    {
+      "id": "project-007",
+      "isSample": false,
+      "title": "ESP8266 Wireless Code Upload",
+      "shortDescription": "Over-the-Air (OTA) firmware updater for uploading code to ESP8266 over Wi-Fi.",
+      "description": "A firmware setup for the ESP8266 that supports wireless Over-the-Air (OTA) code updates over Wi-Fi after initial setup, avoiding repeated USB cable connections.",
+      "categoryId": "iot",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "ESP8266",
+        "C++",
+        "Arduino"
+      ],
+      "relatedSkillIds": [
+        "skill-015",
+        "skill-016",
+        "skill-017"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Configured wireless OTA updates for ESP8266 firmware."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/ESP8266-Wireless-Code-Upload",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/ESP8266-Wireless-Code-Upload#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2024-09",
+      "endDate": "2024-09",
+      "order": 7,
+      "enabled": true
+    },
+    {
+      "id": "project-008",
+      "isSample": false,
+      "title": "Automatic Tank Flow Control",
+      "shortDescription": "Automated water tank motor control to prevent overflow and wasted power.",
+      "description": "A control system built to manage water tank motor operation automatically so motors turn on when needed and switch off when not in use, reducing electricity waste and risk.",
+      "categoryId": "iot",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "C++",
+        "Arduino"
+      ],
+      "relatedSkillIds": [
+        "skill-016"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Wrote control logic to automate water tank motor switching."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/AutomaticTankFlowControle",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/AutomaticTankFlowControle#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2024-03",
+      "endDate": "2024-04",
+      "order": 8,
+      "enabled": true
+    },
+    {
+      "id": "project-009",
+      "isSample": false,
+      "title": "IoT Car Parking System (Blynk)",
+      "shortDescription": "Smart parking slot detection system using IR sensors and the Blynk app.",
+      "description": "An IoT parking setup that uses IR sensors to detect whether parking spots are occupied and connects with the Blynk app to help manage parking space usage.",
+      "categoryId": "iot",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "C++",
+        "Arduino",
+        "Blynk",
+        "IR Sensors"
+      ],
+      "relatedSkillIds": [
+        "skill-016"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Implemented IR sensor slot detection and Blynk app integration."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/IOT_BASED_CAR_PARKING_SYSTEM_USING_BLYNK_APP",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/IOT_BASED_CAR_PARKING_SYSTEM_USING_BLYNK_APP#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2021-09",
+      "endDate": "2022-05",
+      "order": 9,
+      "enabled": true
+    },
+    {
+      "id": "project-010",
+      "isSample": false,
+      "title": "Water Billing Management System",
+      "shortDescription": "Web system for water meter readings, monthly billing, connection requests, and dues.",
+      "description": "A water billing management system designed to replace manual billing errors with structured tracking for customer connections, meter readings, monthly bills, payment status, and new connection approvals.",
+      "categoryId": "web-applications",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "relatedSkillIds": [
+        "skill-004",
+        "skill-006",
+        "skill-013"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Built interfaces and workflows for meter readings, billing calculations, and connection tracking."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/Water_Billing_Management_System",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/Water_Billing_Management_System#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2022-03",
+      "endDate": "2022-04",
+      "order": 10,
+      "enabled": true
+    },
+    {
+      "id": "project-011",
+      "isSample": false,
+      "title": "Automatic Street Light Control by Vehicle Movement",
+      "shortDescription": "Street light control system triggered by detected vehicle movement.",
+      "description": "A hardware control project that automatically manages street lighting based on detected vehicle movement to save energy while keeping paths lit when needed.",
+      "categoryId": "iot",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "C++",
+        "Arduino"
+      ],
+      "relatedSkillIds": [
+        "skill-016"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Developed vehicle-detection lighting control logic in C++."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/Automatic_Street_Light_Control_by_Detecting_Vehicle_Movemen",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/Automatic_Street_Light_Control_by_Detecting_Vehicle_Movemen#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2021-08",
+      "endDate": "2022-01",
+      "order": 11,
+      "enabled": true
+    },
+    {
+      "id": "project-012",
+      "isSample": false,
+      "title": "Automate AKU Result Lookup",
+      "shortDescription": "Python script to fetch Aryabhatta Knowledge University results across a registration range.",
+      "description": "A Python automation script that takes a starting and ending registration number and retrieves Aryabhatta Knowledge University (Patna) 8th-semester results across that range automatically.",
+      "categoryId": "developer-tools",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "Python"
+      ],
+      "relatedSkillIds": [
+        "skill-005"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Automated batch result lookups across registration number ranges using Python."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/automate_aku_result",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/automate_aku_result#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2021-11",
+      "endDate": "2021-11",
+      "order": 12,
+      "enabled": true
+    },
+    {
+      "id": "project-013",
+      "isSample": false,
+      "title": "Bi-Directional Visitor Counter & Home Automation",
+      "shortDescription": "Visitor counting system paired with home automation controls.",
+      "description": "A hardware project that tracks entry/exit movement with a bi-directional visitor counter alongside home automation functionality.",
+      "categoryId": "iot",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "C++",
+        "Arduino"
+      ],
+      "relatedSkillIds": [
+        "skill-016"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Wrote C++ logic for visitor counting and home automation control."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/Bi-Directional-Visitor-counter-and-Home-Automation",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/Bi-Directional-Visitor-counter-and-Home-Automation#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2021-09",
+      "endDate": "2021-09",
+      "order": 13,
+      "enabled": true
+    },
+    {
+      "id": "project-014",
+      "isSample": false,
+      "title": "Student Information Management System",
+      "shortDescription": "Python application to organize and manage student records cleanly.",
+      "description": "A Python project built to store and manage student records in one structured system, reducing manual effort and scattered or duplicate information.",
+      "categoryId": "web-applications",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "Python"
+      ],
+      "relatedSkillIds": [
+        "skill-005"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Built student record management workflows in Python."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/Student_Information_Management_System",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/Student_Information_Management_System#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2021-01",
+      "endDate": "2021-09",
+      "order": 14,
+      "enabled": true
+    },
+    {
+      "id": "project-015",
+      "isSample": false,
+      "title": "Student Management System (Python & MySQL)",
+      "shortDescription": "Python application backed by MySQL for storing student information.",
+      "description": "A student management application written in Python that uses MySQL to store and organize student records.",
+      "categoryId": "web-applications",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "Python",
+        "MySQL"
+      ],
+      "relatedSkillIds": [
+        "skill-005",
+        "skill-020"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Connected Python application logic with a MySQL database to store student records."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/Student_Management_Systems",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/Student_Management_Systems#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2020-11",
+      "endDate": "2020-11",
+      "order": 15,
+      "enabled": true
+    },
+    {
+      "id": "project-016",
+      "isSample": false,
+      "title": "Digital Clock",
+      "shortDescription": "Desktop digital clock built in Python using Tkinter.",
+      "description": "A simple desktop digital clock application created with Python and Tkinter to display live time.",
+      "categoryId": "developer-tools",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "Python",
+        "Tkinter"
+      ],
+      "relatedSkillIds": [
+        "skill-005"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Built the Tkinter interface and live clock update logic in Python."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/Digital-Clock",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/Digital-Clock#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2020-10",
+      "endDate": "2020-10",
+      "order": 16,
+      "enabled": true
+    },
+    {
+      "id": "project-017",
+      "isSample": false,
+      "title": "Password Strength Tester",
+      "shortDescription": "Python utility that checks password strength to encourage safer passwords.",
+      "description": "A Python tool that evaluates password strength so users can spot weak passwords and choose safer ones.",
+      "categoryId": "developer-tools",
+      "coverImage": "",
+      "imageAlt": "",
+      "gallery": [],
+      "technologies": [
+        "Python"
+      ],
+      "relatedSkillIds": [
+        "skill-005"
+      ],
+      "role": "Developer",
+      "contributions": [
+        "Implemented password strength checks in Python."
+      ],
+      "links": {
+        "github": "https://github.com/Ershubhambhagat/Password-strength-Tester",
+        "live": null,
+        "documentation": "https://github.com/Ershubhambhagat/Password-strength-Tester#readme"
+      },
+      "status": "completed",
+      "featured": false,
+      "startDate": "2020-10",
+      "endDate": "2020-10",
+      "order": 17,
       "enabled": true
     }
   ]
+
 }

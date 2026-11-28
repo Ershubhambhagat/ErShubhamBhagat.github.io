@@ -13,204 +13,239 @@
     "// tags: used for level-less tools, e.g. ['framework'].",
     "// featured / currentlyLearning: booleans read by the section.",
     "// order: manual position. enabled: false hides the skill.",
-    "// Only the six published percentages carry a number; do not invent levels for the rest."
+    "// Only the six published percentages carry a number; do not invent levels for the rest.",
+  "//  subtitle The six levels below are the ones already published on this site. The tags without a level are tools I work with, listed without a score because no score was ever stated."
+   
   ],
   "schemaVersion": 1,
   "section": {
     "enabled": true,
-    "title": "Skills & technologies",
-    "subtitle": "The six levels below are the ones already published on this site. The tags without a level are tools I work with, listed without a score because no score was ever stated.",
-    "showSearch": true,
+    "title": "Skills & Technologies",
+    "subtitle": "",
+    "showSearch": false,
     "showFilters": true,
-    "showSort": true,
-    "showFeatured": true,
-    "showLearning": true
+    "showSort": false,
+    "showFeatured": false,
+    "showLearning": false
   },
   "categories": [
+
     {
-      "id": "frontend",
-      "name": "Front end",
-      "description": "Interfaces, layout and interaction.",
+      "id": "backend",
+      "name": "Back end & APIs",
+      "description": "Server-side services, RESTful Web APIs, data access and scripting.",
       "order": 1,
       "enabled": true
     },
     {
-      "id": "backend",
-      "name": "Back end",
-      "description": "Application logic and scripting.",
+      "id": "frontend",
+      "name": "Front end & UI",
+      "description": "Web interfaces, React/Next.js apps, styling and interactive client behavior.",
       "order": 2,
       "enabled": true
     },
+    
     {
       "id": "database",
-      "name": "Database",
-      "description": "Relational storage and queries.",
+      "name": "Databases & data",
+      "description": "Relational databases, Firestore, queries, migrations and data pipelines.",
       "order": 3,
       "enabled": true
     },
     {
-      "id": "tools",
-      "name": "Tools & platforms",
-      "description": "Editors, source control and runtime platforms.",
+      "id": "cloud-devops",
+      "name": "Cloud & source control",
+      "description": "Cloud hosting, version control and deployment workflows.",
       "order": 4,
+      "enabled": true
+    },
+    {
+      "id": "automation-iot",
+      "name": "Automation & IoT",
+      "description": "Workflow automation, enterprise tooling and microcontroller web controls.",
+      "order": 5,
+      "enabled": true
+    },
+    {
+      "id": "tools",
+      "name": "IDEs, API & ops tools",
+      "description": "Development environments, API testing clients and operational platforms.",
+      "order": 6,
       "enabled": true
     }
   ],
   "skills": [
     {
       "id": "skill-001",
-      "name": "CSS",
+      "name": "React",
       "categoryId": "frontend",
-      "description": "Responsive layout and visual design.",
-      "icon": "css3",
-      "proficiency": 90,
-      "proficiencyLabel": "Advanced",
+      "description": "Component-driven user interfaces and state-managed web apps.",
+      "icon": "react",
       "featured": true,
       "currentlyLearning": false,
       "order": 1,
       "enabled": true,
-      "tags": []
+      "tags": [
+        "library",
+        "ui"
+      ]
     },
     {
       "id": "skill-002",
-      "name": "React",
-      "categoryId": "frontend",
-      "description": "Component-driven user interfaces.",
-      "icon": "react",
+      "name": ".NET Core",
+      "categoryId": "backend",
+      "description": "Server-side applications, RESTful APIs and backend services.",
+      "icon": "dotnet",
       "proficiency": 80,
       "proficiencyLabel": "Advanced",
       "featured": true,
       "currentlyLearning": false,
       "order": 2,
       "enabled": true,
-      "tags": []
+      "tags": [
+        "framework",
+        "api"
+      ]
     },
     {
       "id": "skill-003",
-      "name": "JavaScript",
-      "categoryId": "frontend",
-      "description": "Interactive behaviour, ES modules and DOM APIs.",
-      "icon": "javascript",
-      "proficiency": 75,
-      "proficiencyLabel": "Proficient",
+      "name": "SQL Server",
+      "categoryId": "database",
+      "description": "Schema design, queries, stored procedures and performance tuning.",
+      "icon": "sqlserver",
+      "proficiency": 70,
+      "proficiencyLabel": "Advanced",
       "featured": true,
       "currentlyLearning": false,
       "order": 3,
       "enabled": true,
-      "tags": []
+      "tags": [
+        "database",
+        "sql"
+      ]
     },
     {
       "id": "skill-004",
-      "name": ".Net Core",
-      "categoryId": "backend",
-      "description": "Server-side applications and APIs.",
-      "icon": "dotnet",
-      "proficiency": 80,
-      "proficiencyLabel": "Advanced",
+      "name": "JavaScript",
+      "categoryId": "frontend",
+      "description": "Interactive behavior, ES modules, async logic and DOM APIs.",
+      "icon": "javascript",
       "featured": true,
       "currentlyLearning": false,
       "order": 4,
       "enabled": true,
-      "tags": []
+      "tags": [
+        "language",
+        "web"
+      ]
     },
     {
       "id": "skill-005",
       "name": "Python",
       "categoryId": "backend",
-      "description": "Scripting and automation.",
+      "description": "Scripting, data processing and workflow automation.",
       "icon": "python",
-      "proficiency": 80,
+      "proficiency": 70,
       "proficiencyLabel": "Advanced",
       "featured": true,
       "currentlyLearning": false,
       "order": 5,
       "enabled": true,
-      "tags": []
+      "tags": [
+        "language",
+        "automation"
+      ]
     },
     {
       "id": "skill-006",
-      "name": "SQL Server",
-      "categoryId": "database",
-      "description": "Schema design, queries and stored procedures.",
-      "icon": "sqlserver",
-      "proficiency": 90,
-      "proficiencyLabel": "Advanced",
+      "name": "CSS",
+      "categoryId": "frontend",
+      "description": "Responsive layouts, visual hierarchy and modern styling.",
+      "icon": "css3",
       "featured": true,
       "currentlyLearning": false,
       "order": 6,
       "enabled": true,
-      "tags": []
+      "tags": [
+        "styling",
+        "ui"
+      ]
     },
     {
       "id": "skill-007",
+      "name": "Next.js",
+      "categoryId": "frontend",
+      "description": "App Router web applications, caching strategies and full-stack React builds.",
+      "icon": "nextjs",
+      "proficiency": null,
+      "proficiencyLabel": "",
+      "featured": true,
+      "currentlyLearning": false,
+      "order": 7,
+      "enabled": true,
+      "tags": [
+        "framework",
+        "fullstack"
+      ]
+    },
+    {
+      "id": "skill-008",
+      "name": "ASP.NET Core Web API",
+      "categoryId": "backend",
+      "description": "RESTful APIs in .NET 7/8 with EF Core, Repository pattern, AutoMapper and JWT/Identity auth.",
+      "icon": "dotnet",
+      "proficiency": "Advanced",
+      "proficiencyLabel": "",
+      "featured": true,
+      "currentlyLearning": false,
+      "order": 8,
+      "enabled": true,
+      "tags": [
+        "api",
+        "dotnet"
+      ]
+    },
+    {
+      "id": "skill-009",
       "name": "C#",
       "categoryId": "backend",
-      "description": "Language used with .NET Core.",
+      "description": "Object-oriented and async application development for .NET and Web APIs.",
       "icon": "csharp",
       "proficiency": null,
       "proficiencyLabel": "",
       "featured": false,
       "currentlyLearning": false,
-      "order": 7,
-      "enabled": true,
-      "tags": [
-        "language"
-      ]
-    },
-    {
-      "id": "skill-008",
-      "name": ".NET",
-      "categoryId": "backend",
-      "description": "Application framework.",
-      "icon": "dotnet",
-      "proficiency": null,
-      "proficiencyLabel": "",
-      "featured": false,
-      "currentlyLearning": false,
-      "order": 8,
-      "enabled": true,
-      "tags": [
-        "framework"
-      ]
-    },
-    {
-      "id": "skill-009",
-      "name": "AngularJS",
-      "categoryId": "frontend",
-      "description": "Older JavaScript framework.",
-      "icon": "angularjs",
-      "proficiency": null,
-      "proficiencyLabel": "",
-      "featured": false,
-      "currentlyLearning": false,
       "order": 9,
-      "enabled": true,
+      "enabled": false,
       "tags": [
-        "framework"
+        "language",
+        "dotnet"
       ]
     },
     {
       "id": "skill-010",
-      "name": "Git",
-      "categoryId": "tools",
-      "description": "Version control.",
-      "icon": "git",
+      "name": "Firebase",
+      "categoryId": "database",
+      "description": "Firestore, Authentication, Storage and security rules for web apps.",
+      "icon": "firebase",
       "proficiency": null,
       "proficiencyLabel": "",
-      "featured": false,
+      "featured": true,
       "currentlyLearning": false,
       "order": 10,
       "enabled": true,
       "tags": [
-        "version control"
+        "firestore",
+        "auth",
+        "storage"
       ]
     },
     {
       "id": "skill-011",
-      "name": "GitHub",
-      "categoryId": "tools",
-      "description": "Repositories and Pages hosting.",
-      "icon": "github",
+      "name": "Microsoft Azure",
+      "categoryId": "cloud-devops",
+      "description": "Cloud fundamentals and cloud-aligned application delivery (AZ-900).",
+      "icon": "azure",
       "proficiency": null,
       "proficiencyLabel": "",
       "featured": false,
@@ -218,31 +253,29 @@
       "order": 11,
       "enabled": true,
       "tags": [
-        "platform"
+        "cloud",
+        "az-900"
       ]
     },
     {
       "id": "skill-012",
-      "name": "Visual Studio",
-      "categoryId": "tools",
-      "description": "IDE for .NET and C#.",
-      "icon": "visualstudio",
-      "proficiency": null,
-      "proficiencyLabel": "",
-      "featured": false,
-      "currentlyLearning": false,
+      "name": "Tailwind CSS",
+      "categoryId": "frontend",
+      "description": "Utility-first styling for responsive, mobile-first interfaces.",
+      "icon": "tailwindcss",
       "order": 12,
       "enabled": true,
       "tags": [
-        "ide"
+        "css",
+        "ui"
       ]
     },
     {
       "id": "skill-013",
-      "name": "Azure",
-      "categoryId": "tools",
-      "description": "Cloud platform.",
-      "icon": "azure",
+      "name": "HTML5",
+      "categoryId": "frontend",
+      "description": "Semantic markup and accessible web structure.",
+      "icon": "html5",
       "proficiency": null,
       "proficiencyLabel": "",
       "featured": false,
@@ -250,15 +283,16 @@
       "order": 13,
       "enabled": true,
       "tags": [
-        "cloud"
+        "web",
+        "markup"
       ]
     },
     {
       "id": "skill-014",
-      "name": "PostgreSQL",
-      "categoryId": "database",
-      "description": "Relational database.",
-      "icon": "postgresql",
+      "name": "Microsoft Power Automate",
+      "categoryId": "automation-iot",
+      "description": "Automated business and operational workflows.",
+      "icon": "powerautomate",
       "proficiency": null,
       "proficiencyLabel": "",
       "featured": false,
@@ -266,15 +300,16 @@
       "order": 14,
       "enabled": true,
       "tags": [
-        "database"
+        "automation",
+        "workflow"
       ]
     },
     {
       "id": "skill-015",
-      "name": "MySQL",
-      "categoryId": "database",
-      "description": "Relational database.",
-      "icon": "mysql",
+      "name": "ESP8266",
+      "categoryId": "automation-iot",
+      "description": "Wi-Fi Access Point, captive portal, web server and timed motor control.",
+      "icon": "esp8266",
       "proficiency": null,
       "proficiencyLabel": "",
       "featured": false,
@@ -282,15 +317,16 @@
       "order": 15,
       "enabled": true,
       "tags": [
-        "database"
+        "iot",
+        "hardware"
       ]
     },
     {
       "id": "skill-016",
-      "name": "Oracle",
-      "categoryId": "database",
-      "description": "Relational database.",
-      "icon": "oracle",
+      "name": "Arduino",
+      "categoryId": "automation-iot",
+      "description": "Embedded microcontroller prototyping and hardware control.",
+      "icon": "arduino",
       "proficiency": null,
       "proficiencyLabel": "",
       "featured": false,
@@ -298,15 +334,16 @@
       "order": 16,
       "enabled": true,
       "tags": [
-        "database"
+        "hardware",
+        "iot"
       ]
     },
     {
       "id": "skill-017",
-      "name": "Arduino",
-      "categoryId": "tools",
-      "description": "Microcontroller prototyping.",
-      "icon": "arduino",
+      "name": "Git",
+      "categoryId": "cloud-devops",
+      "description": "Branching, history tracking and source version control.",
+      "icon": "git",
       "proficiency": null,
       "proficiencyLabel": "",
       "featured": false,
@@ -314,15 +351,15 @@
       "order": 17,
       "enabled": true,
       "tags": [
-        "hardware"
+        "version control"
       ]
     },
     {
       "id": "skill-018",
-      "name": "Anaconda",
-      "categoryId": "tools",
-      "description": "Python distribution.",
-      "icon": "anaconda",
+      "name": "GitHub",
+      "categoryId": "cloud-devops",
+      "description": "Repository collaboration, code hosting and web deployments.",
+      "icon": "github",
       "proficiency": null,
       "proficiencyLabel": "",
       "featured": false,
@@ -330,22 +367,194 @@
       "order": 18,
       "enabled": true,
       "tags": [
-        "python"
+        "platform",
+        "git"
       ]
     },
     {
       "id": "skill-019",
-      "name": "Python",
-      "categoryId": "backend",
-      "description": "",
-      "icon": "",
-      "proficiency": 2,
+      "name": "PostgreSQL",
+      "categoryId": "database",
+      "description": "Relational database management and SQL querying.",
+      "icon": "postgresql",
+      "proficiency": null,
       "proficiencyLabel": "",
       "featured": false,
-      "currentlyLearning": true,
+      "currentlyLearning": false,
       "order": 19,
       "enabled": true,
-      "tags": []
+      "tags": [
+        "database",
+        "sql"
+      ]
+    },
+    {
+      "id": "skill-020",
+      "name": "MySQL",
+      "categoryId": "database",
+      "description": "Relational database storage and query management.",
+      "icon": "mysql",
+      "proficiency": null,
+      "proficiencyLabel": "",
+      "featured": false,
+      "currentlyLearning": false,
+      "order": 20,
+      "enabled": true,
+      "tags": [
+        "database",
+        "sql"
+      ]
+    },
+    {
+      "id": "skill-021",
+      "name": "Oracle",
+      "categoryId": "database",
+      "description": "Enterprise relational database platform.",
+      "icon": "oracle",
+      "proficiency": null,
+      "proficiencyLabel": "",
+      "featured": false,
+      "currentlyLearning": false,
+      "order": 21,
+      "enabled": true,
+      "tags": [
+        "database",
+        "sql"
+      ]
+    },
+    {
+      "id": "skill-022",
+      "name": "Informatica",
+      "categoryId": "database",
+      "description": "ETL and data migration workflows.",
+      "icon": "informatica",
+      "proficiency": null,
+      "proficiencyLabel": "",
+      "featured": false,
+      "currentlyLearning": false,
+      "order": 22,
+      "enabled": true,
+      "tags": [
+        "etl",
+        "data migration"
+      ]
+    },
+    {
+      "id": "skill-023",
+      "name": "Visual Studio",
+      "categoryId": "tools",
+      "description": "Integrated development environment for .NET and C#.",
+      "icon": "visualstudio",
+      "proficiency": null,
+      "proficiencyLabel": "",
+      "featured": false,
+      "currentlyLearning": false,
+      "order": 23,
+      "enabled": true,
+      "tags": [
+        "ide",
+        "dotnet"
+      ]
+    },
+    {
+      "id": "skill-024",
+      "name": "Postman",
+      "categoryId": "tools",
+      "description": "API request testing, auth flows and endpoint verification.",
+      "icon": "postman",
+      "proficiency": null,
+      "proficiencyLabel": "",
+      "featured": false,
+      "currentlyLearning": false,
+      "order": 24,
+      "enabled": true,
+      "tags": [
+        "api testing"
+      ]
+    },
+    {
+      "id": "skill-025",
+      "name": "Swagger",
+      "categoryId": "tools",
+      "description": "OpenAPI documentation and interactive API testing.",
+      "icon": "swagger",
+      "proficiency": null,
+      "proficiencyLabel": "",
+      "featured": false,
+      "currentlyLearning": false,
+      "order": 25,
+      "enabled": true,
+      "tags": [
+        "api docs",
+        "testing"
+      ]
+    },
+    {
+      "id": "skill-026",
+      "name": "ServiceNow",
+      "categoryId": "tools",
+      "description": "ITSM ticketing and operational service workflows.",
+      "icon": "servicenow",
+      "proficiency": null,
+      "proficiencyLabel": "",
+      "featured": false,
+      "currentlyLearning": false,
+      "order": 26,
+      "enabled": false,
+      "tags": [
+        "itsm"
+      ]
+    },
+    {
+      "id": "skill-027",
+      "name": "Anaconda",
+      "categoryId": "tools",
+      "description": "Python environment and package distribution.",
+      "icon": "anaconda",
+      "proficiency": null,
+      "proficiencyLabel": "",
+      "featured": false,
+      "currentlyLearning": false,
+      "order": 27,
+      "enabled": true,
+      "tags": [
+        "python",
+        "environment"
+      ]
+    },
+    {
+      "id": "skill-028",
+      "name": ".NET Framework / ASP.NET",
+      "categoryId": "backend",
+      "description": "Enterprise .NET web applications and service integrations.",
+      "icon": "dotnet",
+      "proficiency": null,
+      "proficiencyLabel": "",
+      "featured": false,
+      "currentlyLearning": false,
+      "order": 28,
+      "enabled": false ,
+      "tags": [
+        "framework",
+        "dotnet"
+      ]
+    },
+    {
+      "id": "skill-029",
+      "name": "AngularJS",
+      "categoryId": "frontend",
+      "description": "Legacy JavaScript front-end framework.",
+      "icon": "angularjs",
+      "proficiency": null,
+      "proficiencyLabel": "",
+      "featured": false,
+      "currentlyLearning": false,
+      "order": 29,
+      "enabled": false,
+      "tags": [
+        "framework",
+        "legacy"
+      ]
     }
   ]
 }

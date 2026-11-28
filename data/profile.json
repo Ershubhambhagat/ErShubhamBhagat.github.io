@@ -27,36 +27,37 @@
     "id": "profile-main",
     "name": "Er Shubham ",
     "alternateName": "Shubham Kumar",
-    "professionalTitle": "React Web Developer",
-    "tagline": "Designer · Developer · Freelancer",
-    "shortIntroduction": "I build responsive, accessible web interfaces with React and JavaScript, and back them with .NET Core, Python and SQL Server.",
-    "biography": "I am a React web developer from Bihar, India. I work on the front end with React, JavaScript and CSS, and on the server side with .NET Core, Python and SQL Server. I also take on freelance work part time.",
-    "profileImage": "https://avatars.githubusercontent.com/u/40725950?v=5",
+    "professionalTitle": ".Net Devloper & AI Agent Devloper",
+    "tagline": "Design > Develop > Test > Ship",
+    "shortIntroduction": "I turn concepts into functional, responsive web applications through thoughtful design and development.",
+    "biography": "4+ years in software development—focused on turning real-world requirements into working software across backend APIs, databases, web UIs, and connected devices. I build with C#, .NET Core, Web API, SQL Server, Python, JavaScript, React, Next.js, and Firebase, with hands-on exposure to Azure, Power Automate, Git, Postman/Swagger, and ESP8266 microcontrollers, plus part-time freelance work.",
+    "profileImage": "https://firebasestorage.googleapis.com/v0/b/sanjivanilibraryfree-aa8fb.firebasestorage.app/o/campaign_media%2Fimage%2Fimage?alt=media&token=a003987b-04b9-48fb-a751-d6ec3b37c0d8",
     "location": "Bihar, India",
     "email": "er.shubhambhagat@gmail.com",
     "availability": {
       "enabled": true,
-      "label": "Part time available"
+      "label": "Limited bandwidth · Select side builds"
     },
     "resume": {
-      "enabled": true,
-      "file": "./resume/Er-Shubham-Resume.pdf",
+      "enabled": false,
+      "file": "",
       "label": "Download resume"
     },
     "contactForm": {
-      "enabled": true,
+      "enabled": false,
       "mode": "direct-link",
-      "provider": null,
+      "provider": "https://sanjivanilibrarysangrampur.vercel.app/#Contact",
       "messages": {
-        "submitLabel": "Open email draft",
+        "submitLabel": "Start email draft",
         "success": "Your message was submitted successfully.",
         "error": "Unable to submit your message. Please try again.",
         "unavailable": "The contact form is currently unavailable."
       }
-    },    "primaryActions": [
+    },
+    "primaryActions": [
       {
         "id": "action-projects",
-        "label": "View projects",
+        "label": "See what I've built",
         "type": "section",
         "target": "projects",
         "enabled": true
@@ -66,7 +67,7 @@
         "label": "Get in touch",
         "type": "section",
         "target": "contact",
-        "enabled": true
+        "enabled": false
       }
     ],
     "socialLinks": [
@@ -89,7 +90,7 @@
         "platform": "Blogger",
         "url": "https://ershubhambhagat.blogspot.com/",
         "icon": "blogger",
-        "enabled": true
+        "enabled": false
       },
       {
         "id": "social-twitter",
@@ -123,18 +124,18 @@
     "highlights": [
       {
         "id": "highlight-frontend",
-        "label": "Front end",
-        "value": "React, JavaScript, CSS"
+        "label": "Primary build:",
+        "value": ".NET Core, Web API, SQL"
       },
       {
         "id": "highlight-backend",
-        "label": "Back end",
-        "value": ".NET Core, Python"
+        "label": "UI & web",
+        "value": "React, JavaScript, CSS"
       },
       {
         "id": "highlight-database",
         "label": "Database",
-        "value": "SQL Server"
+        "value": "SQL Server, Postgre, FireBase"
       }
     ]
   }
