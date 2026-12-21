@@ -144,7 +144,9 @@ export function initializeCareerTimeline(sectionData, appContext) {
 
   const section = prepareSection("career-timeline", {
     title: asText(config.title) || "Timeline",
-    intro: asText(config.subtitle)
+    intro: asText(config.subtitle),
+    // Section-level disclosure switch; only the exact boolean true collapses.
+    collapsible: config.collapsible === true
   });
 
   if (!section) {
@@ -225,6 +227,8 @@ export function initializeCareerTimeline(sectionData, appContext) {
     endDate: asText(entry.event.endDate),
     time: entry.time,
     featured: entry.event.featured === true || entry.record.featured === true,
+    // Per-record disclosure switch (spec §4); exact boolean true only.
+    collapsible: entry.record.collapsible === true,
     // A string key, because the shared filter engine compares values and has no
     // concept of booleans. "featured"/"other" keeps the select honest without
     // teaching the engine a second matching rule.
@@ -325,6 +329,7 @@ export function initializeCareerTimeline(sectionData, appContext) {
                 details: model.details,
                 badges: [model.typeLabel].filter(Boolean),
                 featured: model.featured,
+                collapsible: model.collapsible,
                 actions: [{ id: "source", label: "View record", href: target }]
               },
               { idPrefix: `timeline-${model.id}` }

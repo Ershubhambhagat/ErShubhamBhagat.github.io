@@ -1,3 +1,5 @@
+import { createChevron, wireDisclosure } from "../core/disclosure.js";
+
 /**
  * js/components/timeline-item.js - shared Timeline presentation component.
  *
@@ -871,6 +873,49 @@ export function createTimelineItem(rawEvent, options = {}) {
       refs.panel.hidden = expanded;
       refs.button.textContent = expanded ? "Show details" : "Hide details";
     });
+  }
+
+  // Per-record `collapsible: true`: the entry's title becomes the disclosure
+  // trigger and the description / badges / image / details / actions start
+  // hidden. Date and type badge stay visible so collapsed entries still read
+  // as a timeline. Independent of sibling entries and of the parent section.
+  if (rawEvent && typeof rawEvent === "object" && rawEvent.collapsible === true) {
+    const content = item.querySelector(".timeline__content");
+    const heading = content?.querySelector(":scope > .timeline__title");
+
+    if (content && heading) {
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "timeline__toggle";
+      toggle.setAttribute("aria-expanded", "false");
+      const titleText = document.createElement("span");
+      titleText.className = "timeline__title-text";
+      titleText.textContent = heading.textContent;
+      toggle.append(titleText, createChevron());
+      heading.textContent = "";
+      heading.append(toggle);
+
+      const panel = document.createElement("div");
+      panel.className = "timeline__disclosure disclosure is-collapsed";
+      const inner = document.createElement("div");
+      inner.className = "disclosure__inner timeline__content-panel";
+      panel.append(inner);
+
+      let sibling = heading.nextSibling;
+      while (sibling) {
+        const next = sibling.nextSibling;
+        inner.append(sibling);
+        sibling = next;
+      }
+      content.append(panel);
+
+      wireDisclosure({
+        trigger: toggle,
+        panel,
+        inner,
+        id: `${prefix}-body`
+      });
+    }
   }
 
   return item;

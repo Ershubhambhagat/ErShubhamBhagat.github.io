@@ -24,6 +24,7 @@
 import { toSafeHref, isExternalHref } from "../components/button.js";
 import { createBadge } from "../components/badge.js";
 import { applySort } from "./sort-engine.js";
+import { createChevron as createDisclosureChevron, wireDisclosure } from "./disclosure.js";
 
 /**
  * Month abbreviations. Deliberately not Intl.DateTimeFormat: the site is
@@ -168,7 +169,14 @@ export function prepareSection(id, options = {}) {
   const title = asText(options.title);
   const intro = asText(options.intro);
   const eyebrow = asText(options.eyebrow);
+  // `collapsible: true` in the dataset's section config turns the section
+  // heading into an accessible disclosure trigger: the heading stays visible,
+  // the content starts hidden, and clicking toggles it (shared
+  // js/core/disclosure.js system). Omitted or false keeps the classic always-
+  // expanded layout — existing behaviour is untouched.
+  const collapsible = options.collapsible === true;
   let header = null;
+  let toggle = null;
 
   if (title || intro || eyebrow) {
     header = document.createElement("div");
@@ -183,19 +191,28 @@ export function prepareSection(id, options = {}) {
 
     const heading = title ? document.createElement("h2") : null;
 
-    if (heading) {
+    if (collapsible && heading) {
+      // The whole heading row becomes one real <button>: Tab reaches it,
+      // Enter/Space toggle it, aria-expanded carries the state.
+      toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "section__toggle";
+      toggle.setAttribute("aria-expanded", "false");
+      heading.className = "section__title";
+      heading.id = `${id}-title`;
+      heading.textContent = title;
+      toggle.append(heading);
+      toggle.append(createDisclosureChevron());
+      header.append(toggle);
+    } else if (heading) {
       heading.className = "section__title";
       heading.id = `${id}-title`;
       heading.textContent = title;
       header.append(heading);
-      section.setAttribute("aria-labelledby", heading.id);
     }
 
-    if (intro) {
-      const introNode = document.createElement("p");
-      introNode.className = "section__intro";
-      introNode.textContent = intro;
-      header.append(introNode);
+    if (heading) {
+      section.setAttribute("aria-labelledby", heading.id);
     }
 
     wrapper.append(header);
@@ -203,10 +220,40 @@ export function prepareSection(id, options = {}) {
 
   const body = document.createElement("div");
   body.className = "section__body";
+
+  let contentHost = body;
+
+  if (collapsible && toggle) {
+    // Grid-animated wrapper: the panel collapses to zero rows, the inner
+    // element clips overflow. Renderers keep appending to the returned body —
+    // they land inside the animated inner wrapper and need no changes.
+    body.classList.add("disclosure", "is-collapsed");
+    const inner = document.createElement("div");
+    inner.className = "disclosure__inner section__content";
+    body.append(inner);
+    contentHost = inner;
+
+    // The intro is section content, not the heading: it hides with the body
+    // so a collapsed section shows just its title (spec §3.1).
+    if (intro) {
+      const introNode = document.createElement("p");
+      introNode.className = "section__intro";
+      introNode.textContent = intro;
+      inner.append(introNode);
+    }
+
+    wireDisclosure({ trigger: toggle, panel: body, inner, id: `${id}-body` });
+  } else if (intro) {
+    const introNode = document.createElement("p");
+    introNode.className = "section__intro";
+    introNode.textContent = intro;
+    body.append(introNode);
+  }
+
   wrapper.append(body);
   section.append(wrapper);
 
-  return { section, header, body };
+  return { section, header, body: contentHost };
 }
 
 /**

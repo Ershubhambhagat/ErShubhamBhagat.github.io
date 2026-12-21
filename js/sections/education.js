@@ -156,7 +156,9 @@ export function initializeEducation(sectionData, appContext) {
 
   const section = prepareSection("education", {
     title: asText(config.title) || "Education",
-    intro: asText(config.subtitle)
+    intro: asText(config.subtitle),
+    // Section-level disclosure switch; only the exact boolean true collapses.
+    collapsible: config.collapsible === true
   });
 
   if (!section) {
@@ -231,6 +233,7 @@ export function initializeEducation(sectionData, appContext) {
         cards.push(
           createCard({
             id: asText(record.id),
+            collapsible: record.collapsible === true,
             title: asText(record.qualification),
             subtitle: institution.name,
             description: asText(record.description),

@@ -458,7 +458,9 @@ export function initializeProjects(sectionData, appContext) {
 
   const section = prepareSection("projects", {
     title: asText(config.title) || "Projects",
-    intro: asText(config.subtitle)
+    intro: asText(config.subtitle),
+    // Section-level disclosure switch; only the exact boolean true collapses.
+    collapsible: config.collapsible === true
   });
 
   if (!section) {
@@ -632,6 +634,8 @@ export function initializeProjects(sectionData, appContext) {
 
         const card = createCard({
           id: asText(project.id),
+          // Per-record disclosure switch; exact boolean true only.
+          collapsible: project.collapsible === true,
           title,
           subtitle: categoryName,
           description: asText(project.shortDescription),

@@ -46,6 +46,7 @@
 
 import { createBadge } from "./badge.js";
 import { createButton, createButtonLink, toSafeHref } from "./button.js";
+import { createChevron, wireDisclosure } from "../core/disclosure.js";
 
 /** Variants defined by the shared stylesheet. */
 export const CARD_VARIANTS = Object.freeze([
@@ -506,6 +507,109 @@ export function createCard(options = {}) {
         ].filter(Boolean)
     );
 
+    // Per-record `collapsible: true` (JSON data, spec §4) restructures the
+    // finished card into an accessible disclosure: title + chevron stay
+    // visible, everything else starts hidden and toggles independently of the
+    // parent section and of sibling cards. Omitted/false leaves the card
+    // exactly as before.
+    if (options.collapsible === true) {
+        return makeCardCollapsible(root, {
+            id: options.id,
+            ariaLabel:
+                typeof options.ariaLabel === "string" ? options.ariaLabel.trim() : ""
+        });
+    }
+
+    return root;
+}
+
+/**
+ * Restructures an assembled card into a collapsible disclosure.
+ *
+ * Design rules (spec §4/§7):
+ * - The card title stays visible at all times; a real <button> inside the
+ *   heading is the single toggle (Tab/Enter/Space come from button semantics).
+ * - Only the header toggles: the whole card is never made clickable, so links
+ *   and buttons inside the panel keep working.
+ * - A card that navigated via its title (href) or performed an action via its
+ *   title (onClick) loses that stretched-link behaviour — the overlay would
+ *   swallow the toggle click — and the original control is preserved inside
+ *   the panel as an explicit ghost action with the same destination/handler.
+ *
+ * @param {HTMLElement} root Card root from createCard.
+ * @param {{id?: string, ariaLabel?: string}} details
+ * @returns {HTMLElement} The same card root.
+ */
+function makeCardCollapsible(root, { id, ariaLabel } = {}) {
+    const body = root.querySelector(".card__body");
+    const titleNode = root.querySelector(".card__title");
+    const control = titleNode?.closest(".card__link");
+
+    if (!body || !titleNode) {
+        return root;
+    }
+
+    root.classList.remove("card--stretched");
+    root.classList.add("card--collapsible");
+
+    const titleText = titleNode.textContent;
+
+    // The toggle lives inside the original heading element, so the section's
+    // heading outline (h3/h4) and long-title wrapping are preserved.
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "card__toggle";
+    toggle.setAttribute("aria-expanded", "false");
+    const titleSpan = document.createElement("span");
+    titleSpan.className = "card__title-text";
+    titleSpan.textContent = titleText;
+    toggle.append(titleSpan, createChevron());
+
+    const heading = document.createElement(titleNode.tagName);
+    heading.className = "card__title";
+    heading.append(toggle);
+
+    // The former title control becomes an explicit action inside the panel so
+    // the card's original behaviour is not lost (spec §7: links keep working).
+    if (control) {
+        control.className = "btn btn--ghost card__action";
+        control.textContent = ariaLabel || titleText;
+    }
+
+    // Panel collects everything that must hide: remaining body content, the
+    // former title control, then meta / badges / footer from the card root.
+    const panel = document.createElement("div");
+    panel.className = "card__disclosure disclosure is-collapsed";
+    const inner = document.createElement("div");
+    inner.className = "disclosure__inner card__content";
+    panel.append(inner);
+
+    titleNode.replaceWith(heading);
+
+    [...body.children].forEach((child) => {
+        if (child !== heading) {
+            inner.append(child);
+        }
+    });
+    body.append(panel);
+
+    [...root.children].forEach((child) => {
+        if (
+            child !== body &&
+            !child.classList.contains("card__media") &&
+            !child.classList.contains("card__header")
+        ) {
+            inner.append(child);
+        }
+    });
+
+    wireDisclosure({
+        trigger: toggle,
+        panel,
+        inner,
+        id: typeof id === "string" && id ? `${id}-body` : undefined
+    });
+
     return root;
 }
 
@@ -542,7 +646,13 @@ export function updateCardContent(card, content = {}) {
             return;
         }
 
-        const node = card.querySelector(selector);
+        let node = card.querySelector(selector);
+
+        // Collapsible cards keep the toggle button inside the title heading;
+        // writing textContent on the heading would destroy it.
+        if (selector === ".card__title" && card.querySelector(".card__toggle")) {
+            node = card.querySelector(".card__title-text");
+        }
 
         if (node) {
             node.textContent = value.trim();

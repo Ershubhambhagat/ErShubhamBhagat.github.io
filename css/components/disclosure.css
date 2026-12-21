@@ -1,0 +1,232 @@
+/**
+ * css/components/disclosure.css - the shared collapsible-content system.
+ *
+ * One animation for every collapsible element (sections, cards, timeline
+ * entries, skill rows): the CSS grid `0fr -> 1fr` technique. The panel
+ * animates to its content's natural height, so no fixed height is ever set
+ * (spec §8) and variable content works at every breakpoint. The trigger
+ * styles (section/card/skill variants) live here too so the look of every
+ * disclosure on the site can be adjusted in one file.
+ */
+
+/* ---------- Panel: animated height wrapper ---------- */
+
+.disclosure {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 260ms ease, opacity 220ms ease;
+}
+
+.disclosure.is-collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0.4;
+}
+
+.disclosure__inner {
+  min-height: 0;
+  overflow: hidden;
+  /* Collapsed panels must also leave the accessibility tree and tab order -
+     wireDisclosure sets aria-hidden + inert; visibility keeps the transition
+     from flashing content while rows animate. */
+  transition: visibility 0s linear 0s;
+}
+
+.disclosure.is-collapsed .disclosure__inner {
+  visibility: hidden;
+  transition: visibility 0s linear 260ms;
+}
+
+/* ---------- Chevron ---------- */
+
+.disclosure__chevron {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary, #b7c7db);
+  transition: transform 260ms ease, color 200ms ease;
+}
+
+/* Collapsed: points down (base). Expanded: the trigger's aria-expanded
+   rotates it up. The chevron lives inside the trigger, not the panel, so the
+   state is read from aria-expanded. */
+[aria-expanded="true"] .disclosure__chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- Section heading trigger ---------- */
+
+.section__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.25rem 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.section__toggle .section__title {
+  margin: 0;
+  /* Long titles wrap instead of overflowing (spec §8). */
+  overflow-wrap: anywhere;
+}
+
+.section__toggle:hover .disclosure__chevron {
+  color: var(--color-primary, #42ddf3);
+}
+
+.section__toggle:focus-visible {
+  outline: 2px solid var(--color-primary, #42ddf3);
+  outline-offset: 4px;
+}
+
+/* ---------- Card trigger ---------- */
+
+.card--collapsible .card__body {
+  display: block;
+}
+
+.card__toggle {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.card__toggle .card__title-text {
+  overflow-wrap: anywhere;
+}
+
+.card__toggle .disclosure__chevron {
+  align-self: center;
+  margin-left: auto;
+}
+
+.card__toggle:hover .card__title-text {
+  color: var(--color-primary, #42ddf3);
+}
+
+.card__toggle:focus-visible {
+  outline: 2px solid var(--color-primary, #42ddf3);
+  outline-offset: 3px;
+}
+
+.card--collapsible .card__disclosure {
+  margin-block-start: 0.5rem;
+}
+
+.card--collapsible .card__action {
+  margin-block: 0.5rem 0.25rem;
+}
+
+/* ---------- Timeline entry trigger ---------- */
+
+.timeline__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.timeline__toggle .timeline__title-text {
+  overflow-wrap: anywhere;
+}
+
+.timeline__toggle .disclosure__chevron {
+  margin-left: auto;
+}
+
+.timeline__toggle:hover .timeline__title-text {
+  color: var(--color-primary, #42ddf3);
+}
+
+.timeline__toggle:focus-visible {
+  outline: 2px solid var(--color-primary, #42ddf3);
+  outline-offset: 3px;
+}
+
+.timeline__disclosure {
+  margin-block-start: 0.5rem;
+}
+
+/* ---------- Skill row trigger ---------- */
+
+.skill--collapsible .skill__head {
+  align-items: center;
+}
+
+.skill__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.skill__toggle-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.skill__toggle:hover .skill__toggle-name {
+  color: var(--color-primary, #42ddf3);
+}
+
+.skill__toggle:focus-visible {
+  outline: 2px solid var(--color-primary, #42ddf3);
+  outline-offset: 3px;
+}
+
+.skill__disclosure {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure,
+  .disclosure__inner,
+  .disclosure__chevron {
+    transition: none;
+  }
+
+  /* Content still toggles; it just appears/disappears without the slide. */
+  .disclosure.is-collapsed .disclosure__inner {
+    transition: none;
+    visibility: hidden;
+  }
+}

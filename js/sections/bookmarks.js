@@ -145,7 +145,9 @@ export function initializeBookmarks(sectionData, appContext) {
 
   const section = prepareSection("bookmarks", {
     title: asText(config.title) || "Bookmarks",
-    intro: asText(config.description) || asText(config.subtitle)
+    intro: asText(config.description) || asText(config.subtitle),
+    // Section-level disclosure switch; only the exact boolean true collapses.
+    collapsible: config.collapsible === true
   });
 
   if (!section) {
@@ -879,6 +881,7 @@ export function initializeBookmarks(sectionData, appContext) {
 
         const card = createCard({
           id: id || undefined,
+          collapsible: record.collapsible === true,
           title: name,
           subtitle: categoryNameById.get(asText(record.categoryId)) || "",
           description: asText(record.description),

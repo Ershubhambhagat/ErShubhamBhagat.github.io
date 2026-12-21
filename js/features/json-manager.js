@@ -257,6 +257,21 @@ function validateDataset(key, payload, data) {
     );
   }
 
+  // `collapsible` disclosure switches (docs/ui-redesign/COLLAPSIBLE_SECTIONS
+  // _AND_CARDS.md): section-level config and every record accept the boolean.
+  // A string like "true" is reported, never silently coerced.
+  if (
+    isRecord(payload.section) &&
+    "collapsible" in payload.section &&
+    typeof payload.section.collapsible !== "boolean"
+  ) {
+    problems.push(
+      `"section.collapsible" must be a boolean (found ${JSON.stringify(
+        payload.section.collapsible
+      )}).`
+    );
+  }
+
   const value = payload[spec.collection];
 
   if (spec.kind === "array") {
@@ -286,6 +301,14 @@ function validateDataset(key, payload, data) {
               `${spec.collection}[${index}].${field} is not YYYY, YYYY-MM or YYYY-MM-DD.`
             );
           }
+        }
+
+        if ("collapsible" in record && typeof record.collapsible !== "boolean") {
+          problems.push(
+            `${spec.collection}[${index}].collapsible must be a boolean (found ${JSON.stringify(
+              record.collapsible
+            )}).`
+          );
         }
       });
 

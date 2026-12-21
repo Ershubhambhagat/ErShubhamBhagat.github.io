@@ -27,6 +27,10 @@ import { createBadge } from "../components/badge.js";
 import { initializeSearch } from "../components/search.js";
 import { matchesQuery, normalizeText } from "../core/search-engine.js";
 import {
+  createChevron as createDisclosureChevron,
+  wireDisclosure
+} from "../core/disclosure.js";
+import {
   asArray,
   asNumber,
   asText,
@@ -102,7 +106,8 @@ export function initializeSkills(sectionData, appContext) {
 
   const section = prepareSection("skills", {
     title: asText(config.title) || "Skills",
-    intro: asText(config.subtitle)
+    intro: asText(config.subtitle),
+    collapsible: config.collapsible === true
   });
 
   if (!section) {
@@ -234,14 +239,46 @@ export function initializeSkills(sectionData, appContext) {
   function createSkillItem(skill) {
     const name = asText(skill.name);
     const level = asNumber(skill.proficiency);
+    // Per-record `collapsible: true`: the skill name toggles its level bar,
+    // description and tags. Omitted/false renders the classic always-open row.
+    const collapsible = skill.collapsible === true;
     const item = el("li", {
-      className: "skill",
+      className: collapsible ? "skill skill--collapsible" : "skill",
       attrs: { id: asText(skill.id) || null }
     });
 
     const head = el("div", { className: "skill__head" });
-    head.append(createSkillIcon(skill));
-    head.append(el("h4", { className: "skill__name", text: name }));
+
+    // The toggle is a real <button> wrapping the icon + name, so keyboard
+    // operation and focus come free; badges and the level label stay visible
+    // next to the collapsed row.
+    const toggle = collapsible
+      ? (() => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "skill__toggle";
+          button.setAttribute("aria-expanded", "false");
+          button.append(createDisclosureChevron());
+          return button;
+        })()
+      : null;
+
+    const icon = createSkillIcon(skill);
+    const nameNode = el("h4", { className: "skill__name", text: name });
+
+    if (toggle) {
+      // Chevron first, then the wrapped name: layout puts the icon, name and
+      // chevron on one row inside the button.
+      toggle.append(icon);
+      const textWrap = document.createElement("span");
+      textWrap.className = "skill__toggle-name";
+      textWrap.append(nameNode);
+      toggle.append(textWrap);
+      head.append(toggle);
+    } else {
+      head.append(icon);
+      head.append(nameNode);
+    }
 
     if (skill.featured === true) {
       head.append(
@@ -262,16 +299,18 @@ export function initializeSkills(sectionData, appContext) {
 
     item.append(head);
 
+    const bodyParts = [];
+
     if (level !== null) {
       const bar = createProgress(level, `${name}: ${Math.round(level)} percent`);
       if (bar) {
-        item.append(bar);
+        bodyParts.push(bar);
       }
     }
 
     const description = asText(skill.description);
     if (description) {
-      item.append(el("p", { className: "skill__text", text: description }));
+      bodyParts.push(el("p", { className: "skill__text", text: description }));
     }
 
     // Tag-only skills carry no level; the tags say what kind of thing it is
@@ -282,7 +321,25 @@ export function initializeSkills(sectionData, appContext) {
       for (const tag of tags) {
         tagRow.append(el("li", { className: "skill__tag", text: tag }));
       }
-      item.append(tagRow);
+      bodyParts.push(tagRow);
+    }
+
+    if (collapsible) {
+      const panel = document.createElement("div");
+      panel.className = "skill__disclosure disclosure is-collapsed";
+      const inner = document.createElement("div");
+      inner.className = "disclosure__inner skill__content";
+      panel.append(inner);
+      inner.append(...bodyParts);
+      item.append(panel);
+      wireDisclosure({
+        trigger: toggle,
+        panel,
+        inner,
+        id: asText(skill.id) ? `${asText(skill.id)}-body` : undefined
+      });
+    } else {
+      item.append(...bodyParts);
     }
 
     return item;

@@ -21,7 +21,9 @@
     "// featured: true puts a badge on the card.",
     "// order: manual sort position (lowest first).",
     "// enabled: false hides the record without deleting it.",
-    "// isSample: true marks example content; the section then shows a notice."
+    "// isSample: true marks example content; the section then shows a notice.",
+    "// collapsible: true collapses this card behind its title; false/omitted keeps it expanded.",
+    "// section.collapsible: true collapses the whole section behind its heading."
   ],
   "schemaVersion": 1,
   "section": {
@@ -67,6 +69,7 @@
   "projects": [
 {
   "id": "project-001",
+  "collapsible": true,
   "isSample": false,
   "title": "Sanjivani Library Management System",
   "shortDescription": "Mobile-first self-study center management platform and public portal built with Next.js and Firebase under Spark free-tier read limits.",

@@ -319,7 +319,9 @@ export function initializeCertificates(sectionData, appContext) {
 
   const section = prepareSection("certificates", {
     title: asText(config.title) || "Certificates",
-    intro: asText(config.subtitle)
+    intro: asText(config.subtitle),
+    // Section-level disclosure switch; only the exact boolean true collapses.
+    collapsible: config.collapsible === true
   });
 
   if (!section) {
@@ -542,6 +544,7 @@ export function initializeCertificates(sectionData, appContext) {
 
         const card = createCard({
           id: asText(record.id),
+          collapsible: record.collapsible === true,
           title,
           subtitle: config.showIssuer === false ? "" : issuerName,
           description: asText(record.description),

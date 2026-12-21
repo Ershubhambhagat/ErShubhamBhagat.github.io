@@ -48,6 +48,7 @@
   "certificates": [
     {
       "id": "cert-001",
+    "collapsible": true,
       "isSample": true,
       "title": "Example — Responsive web design",
       "issuer": "Example Learning Platform",

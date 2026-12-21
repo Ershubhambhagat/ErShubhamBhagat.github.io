@@ -204,6 +204,8 @@ function toTimelineEvent(experience, options) {
     details,
     badges,
     featured: experience.featured === true,
+    // Per-record disclosure switch; only the exact boolean true collapses.
+    collapsible: experience.collapsible === true,
     image: logo ? { src: logo, alt: `${company || "Company"} logo` } : null,
     actions
   };
@@ -282,7 +284,9 @@ export function initializeExperience(sectionData, appContext) {
 
   const section = prepareSection("experience", {
     title: asText(config.title) || "Experience",
-    intro: asText(config.subtitle)
+    intro: asText(config.subtitle),
+    // Section-level disclosure switch; only the exact boolean true collapses.
+    collapsible: config.collapsible === true
   });
 
   if (!section) {
