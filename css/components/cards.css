@@ -312,3 +312,122 @@
   opacity: 0.7;
   pointer-events: none;
 }
+
+/* ==========================================================================
+   PART 1 REDESIGN - card variants and grid densities
+   --------------------------------------------------------------------------
+   The brief defines five compositions on one shared surface so sections stop
+   reading as a wall of identical boxes. Variants change emphasis, padding and
+   internal structure - never the tokens, radius scale or typography.
+
+   Grids: sections opt into a density with one class. align-items: start is
+   the load-bearing rule - rows are natural-height, never stretched.
+   ========================================================================== */
+
+.card-grid--compact,
+.card-grid--standard,
+.card-grid--detail {
+  display: grid;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Short metadata: up to three columns on large desktop. */
+.card-grid--compact {
+  gap: var(--spacing-md);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+/* Normal information cards: two to three columns depending on content. */
+.card-grid--standard {
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+
+/* Text-heavy records: two columns at most, wider tracks. */
+.card-grid--detail {
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+
+@media (max-width: 767px) {
+  .card-grid--compact,
+  .card-grid--standard,
+  .card-grid--detail {
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Featured ----------------------------------------------------------- */
+/* Stronger contrast, optional cyan edge, room for description and actions.
+   Spans two columns when the grid has the room for it. */
+
+.card--featured {
+  background-color: var(--color-surface-raised);
+  border-color: color-mix(in srgb, var(--color-primary) 26%, var(--color-border));
+  box-shadow: var(--shadow-md);
+}
+
+.card--featured .card__title {
+  font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+}
+
+@media (min-width: 900px) {
+  .card-grid--standard > .card--featured,
+  .card-grid--detail > .card--featured {
+    grid-column: span 2;
+  }
+}
+
+/* ---- Compact ------------------------------------------------------------ */
+/* Short information only: tighter padding, no long paragraphs. */
+
+.card--compact {
+  padding: 1rem;
+}
+
+.card--compact .card__description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* ---- Interactive -------------------------------------------------------- */
+/* translateY(-4px) ceiling, 250ms, soft shadow and a subtle accent edge. */
+
+.card--interactive,
+.card.card--stretched {
+  transition:
+    transform 250ms var(--ease-standard),
+    border-color 250ms var(--ease-standard),
+    box-shadow 250ms var(--ease-standard),
+    background-color 250ms var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .card--interactive:hover,
+  .card.card--stretched:hover {
+    transform: translateY(-4px);
+    background-color: var(--color-surface-hover, var(--color-surface-raised));
+    border-color: color-mix(in srgb, var(--color-primary) 32%, var(--color-border));
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* ---- Media -------------------------------------------------------------- */
+/* One consistent ratio for record imagery; the fallback paints when a record
+   has no image so cards in a row keep a comparable rhythm. */
+
+.card--media .card__media {
+  aspect-ratio: 16 / 10;
+}
+
+.card--media .card__image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

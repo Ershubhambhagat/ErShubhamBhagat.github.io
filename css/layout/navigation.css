@@ -8,8 +8,16 @@
    aria-expanded and the header gets `.is-menu-open`. CSS only reacts to that
    class, so the visual state cannot disagree with the announced one.
 
-   Breakpoint: 1120px, identical to DESKTOP_QUERY in js/core/navigation.js and
-   the media query in css/layout/header.css. All three must change together.
+   ONE ROW OR NOTHING
+   The Part 1 audit measured the old desktop row wrapping at every width from
+   1280 to 1920, because eleven links + brand + two labelled buttons cannot
+   fit. The row is now a single capsule ("nav rail") with 13px labels and no
+   wrapping, and the desktop breakpoint moved to 1280px so the rail is only
+   used where it demonstrably fits. A tablet or a small laptop gets the
+   intentional drawer instead of a broken row.
+
+   Breakpoint: 1280px, identical to DESKTOP_QUERY in js/core/navigation.js and
+   the media queries in css/layout/header.css. All three must change together.
    ========================================================================== */
 
 #site-navigation {
@@ -31,15 +39,17 @@
 
 .nav-link {
   display: block;
-  padding: 0.6rem var(--spacing-md);
-  font-size: 0.9375rem;
+  padding: 0.65rem var(--spacing-md);
+  font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);
   line-height: 1.3;
   color: var(--color-text-secondary);
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   transition: color var(--transition-fast) var(--ease-standard),
-    background-color var(--transition-fast) var(--ease-standard);
+    background-color var(--transition-fast) var(--ease-standard),
+    border-color var(--transition-fast) var(--ease-standard);
 }
 
 .nav-link:hover {
@@ -50,26 +60,42 @@
 
 /* Active section. aria-current is set by the module; the visual state is tied
    to it rather than to a separate class so assistive tech and sighted visitors
-   always agree. */
+   always agree. Colour is never the only signal: the pill also has a marker. */
 .nav-link.is-active,
 .nav-link[aria-current="true"],
-.nav-link[aria-current="page"] {
-  color: var(--color-primary);
-  background-color: var(--color-surface-raised);
+.nav-link[aria-current="page"],
+.nav-link[aria-current="location"] {
+  color: var(--color-text-primary);
+  background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 38%, transparent);
+}
+
+.nav-link.is-active::before,
+.nav-link[aria-current="location"]::before {
+  content: "";
+  display: inline-block;
+  inline-size: 5px;
+  block-size: 5px;
+  margin-inline-end: 0.5rem;
+  vertical-align: middle;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-full);
 }
 
 /* ---- Mobile panel (below the breakpoint) -------------------------------- */
 
-@media (max-width: 1119px) {
+@media (max-width: 1279px) {
   #site-navigation {
     position: absolute;
     inset-block-start: 100%;
     inset-inline: 0;
     z-index: var(--z-header);
     display: none;
-    max-block-size: calc(100vh - var(--header-height));
+    max-block-size: calc(100dvh - var(--header-height));
     overflow-y: auto;
-    padding: var(--spacing-sm) var(--gutter) var(--spacing-md);
+    /* Wheel/touch scrolling inside the drawer must not chain to the page. */
+    overscroll-behavior: contain;
+    padding: var(--spacing-md) var(--gutter) var(--spacing-xl);
     background-color: var(--color-surface);
     border-block-end: 1px solid var(--color-border);
     box-shadow: var(--shadow-lg);
@@ -81,44 +107,85 @@
     display: block;
   }
 
+  .site-header.is-menu-open {
+    border-block-end-color: var(--color-border-strong);
+  }
+
+  .nav-list {
+    max-inline-size: var(--container-max);
+    margin-inline: auto;
+  }
+
   .nav-link {
-    padding-block: 0.75rem;
-    font-size: 1rem;
+    padding-block: 0.8rem;
+    font-size: var(--text-body);
   }
 }
 
-/* ---- Desktop row -------------------------------------------------------- */
+/* A tablet drawer is wide enough for two columns, which keeps all eleven
+   destinations reachable without a long scroll. Written as its own query, not
+   nested, so the rule is obvious in a media-query overview. */
+@media (min-width: 600px) and (max-width: 1279px) {
+  .nav-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spacing-md);
+  }
+}
 
-@media (min-width: 1120px) {
+/* ---- Desktop rail ------------------------------------------------------- */
+
+@media (min-width: 1280px) {
   #site-navigation {
     position: static;
-    display: block;
+    display: flex;
+    justify-content: center;
     flex: 1;
     min-inline-size: 0;
   }
 
   .nav-list {
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    justify-content: flex-end;
-    gap: 0.1rem;
+    /* PART 1 compression: eleven labels + brand + three utility buttons must
+       share one 1320px header row, so the capsule wastes no pixel it does not
+       need and shrinks to its container instead of painting over the brand. */
+    gap: 1px;
+    padding: 2px;
+    max-width: 100%;
+    background-color: color-mix(in srgb, var(--color-surface-raised) 70%, transparent);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
   }
 
   .nav-link {
-    padding: 0.45rem 0.7rem;
-    font-size: 0.875rem;
+    padding: 0.3rem 0.42rem;
+    font-size: var(--text-meta);
+    white-space: nowrap;
+    border-radius: var(--radius-full);
   }
 
-  /* The indicator is a line under the label, not a filled pill: eleven filled
-     pills in a row would out-shout the page content. */
+  /* The rail is a capsule, so the active state is a filled pill inside it
+     rather than an underline that would run along a curve. */
   .nav-link.is-active,
-  .nav-link[aria-current="true"],
-  .nav-link[aria-current="page"] {
-    color: var(--color-primary);
-    background-color: transparent;
-    box-shadow: inset 0 -2px 0 var(--color-primary);
-    border-radius: 0;
+  .nav-link[aria-current="location"] {
+    background-color: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    border-color: color-mix(in srgb, var(--color-accent) 34%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+
+  .nav-link.is-active::before,
+  .nav-link[aria-current="location"]::before {
+    display: none;
+  }
+}
+
+/* Wide desktops can afford the original comfortable link metrics. */
+@media (min-width: 1500px) {
+  .nav-link {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.8125rem;
   }
 }
 

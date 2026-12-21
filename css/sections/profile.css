@@ -35,8 +35,9 @@
 
 .profile-hero__name {
   margin: 0;
-  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
-  line-height: 1.04;
+  /* PART 1 brief: hero heading clamp(48px, 5vw, 72px). */
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  line-height: 1.08;
   letter-spacing: -0.03em;
 }
 
@@ -128,7 +129,8 @@
 .profile-card__portrait {
   display: grid;
   place-content: center;
-  inline-size: min(100%, 11rem);
+  /* PART 1 brief: the oversized initials tile is reduced to a 112px monogram. */
+  inline-size: min(100%, 7rem);
   aspect-ratio: 1 / 1;
   margin-inline: auto;
   /* A dashed frame says "placeholder for the owner" without looking broken. */
@@ -139,7 +141,7 @@
 
 .profile-card__initials {
   font-family: var(--font-heading);
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: var(--font-weight-bold);
   letter-spacing: -0.03em;
   color: var(--color-primary);
@@ -190,6 +192,81 @@
   border-block-start: 1px solid var(--color-border);
 }
 
+/* ---- Hero side column (Three.js visual + compact facts) ----------------- */
+
+/* PART 1 brief: the right hero column holds the 3D visual and the profile
+   panel as one composition. .hero-visual is the Three.js mount created by
+   js/sections/profile.js and filled by js/effects/three-scene.js; the CSS
+   fallback underneath renders the same orbital idea without WebGL. */
+.profile-side {
+  display: grid;
+  gap: var(--spacing-md);
+  align-content: start;
+  justify-items: center;
+}
+
+.hero-visual {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 420px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.hero-visual canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.hero-visual__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+}
+
+/* WebGL is available: the canvas covers the fallback, so it is simply not
+   painted. Only the .hero-visual--static state (no WebGL / Three failed) keeps
+   the CSS orbital visible. */
+.hero-visual.is-ready .hero-visual__fallback {
+  display: none;
+}
+
+.hero-visual--static .hero-visual__fallback::before,
+.hero-visual--static .hero-visual__fallback::after {
+  content: "";
+  grid-area: 1 / 1;
+  inline-size: 82%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 45%, transparent);
+  border-radius: 50%;
+}
+
+.hero-visual--static .hero-visual__fallback::before {
+  rotate: 24deg;
+  border-block-start-color: var(--color-primary);
+}
+
+.hero-visual--static .hero-visual__fallback::after {
+  inline-size: 62%;
+  rotate: -38deg;
+  border-block-end-color: var(--color-secondary);
+}
+
+.hero-visual--static .hero-visual__fallback {
+  /* The static fallback still moves - slowly, and never under reduced motion,
+     where animations.css freezes every animation anyway. */
+  animation: hero-orbit 18s linear infinite;
+}
+
+@keyframes hero-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .profile-about__title {
   margin: 0 0 var(--spacing-sm);
   font-size: 0.8125rem;
@@ -202,13 +279,18 @@
 /* ---- Wide screens ------------------------------------------------------- */
 
 @media (min-width: 900px) {
+  /* PART 1 brief: two-column hero, left ~58%, right ~42%, 48px gap. */
   .profile-hero {
-    grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
-    gap: var(--spacing-2xl);
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+    gap: clamp(2rem, 3vw, 3rem);
   }
 
   .profile-card {
     position: sticky;
     inset-block-start: calc(var(--header-height) + var(--spacing-lg));
+    /* The panel is a compact companion to the 3D visual, not a second hero. */
+    inline-size: 100%;
+    max-inline-size: 420px;
+    padding: var(--spacing-md);
   }
 }

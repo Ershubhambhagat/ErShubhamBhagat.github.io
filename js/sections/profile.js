@@ -276,7 +276,23 @@ export function initializeProfile(sectionData, appContext) {
     aside.append(list);
   }
 
-  hero.append(aside);
+  // PART 1: the right hero column is one composition - the Three.js orbital
+  // visual with the compact facts panel beneath it. The visual box is pure
+  // aria-hidden decoration; js/effects/three-scene.js fills it when WebGL is
+  // available and the CSS fallback in profile.css paints otherwise. Every fact
+  // below stays plain, screen-reader-readable text.
+  const side = el("div", { className: "profile-side" });
+
+  const visual = el("div", {
+    className: "hero-visual",
+    attrs: { "data-hero-scene": "", "aria-hidden": "true" }
+  });
+  visual.append(
+    el("div", { className: "hero-visual__fallback", attrs: { "aria-hidden": "true" } })
+  );
+
+  side.append(visual, aside);
+  hero.append(side);
   body.append(hero);
 
   // Biography is optional and never invented: if the dataset has none, the

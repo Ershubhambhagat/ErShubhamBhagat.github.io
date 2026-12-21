@@ -69,8 +69,9 @@
    ========================================================================== */
 @media (min-width: 768px) {
   :root {
-    --header-height: 76px;
-    --section-space: clamp(3.5rem, 6vw, 5rem);
+    --header-height: 72px;
+    /* PART 1 brief: section gap 80px on tablet. */
+    --section-space: clamp(4rem, 5vw, 5rem);
   }
 
   .auto-grid {
@@ -90,9 +91,9 @@
    ========================================================================== */
 @media (min-width: 1024px) {
   :root {
-    --header-height: 84px;
+    --header-height: 72px;
     --gutter: clamp(2rem, 4vw, 3rem);
-    --section-space: clamp(4.5rem, 5.5vw, 6rem);
+    --section-space: clamp(4rem, 5vw, 5rem);
   }
 
   .auto-grid {
@@ -109,7 +110,8 @@
 @media (min-width: 1200px) {
   :root {
     --gutter: 3.5rem;
-    --section-space: 7rem;
+    /* PART 1 brief: section gap 100px on desktop, 64px on mobile (base rule). */
+    --section-space: 6.25rem;
   }
 
   .auto-grid {

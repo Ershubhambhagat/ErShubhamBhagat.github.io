@@ -40,9 +40,16 @@
  */
 
 import { createIcon } from "./section-kit.js";
+import { smoothScrollTo } from "./smooth-scroll.js";
+// PART 1 redesign: the header utility group is the single home of Search / Theme
+// / Data, so the third trigger needs the same feature switch the JSON Manager
+// itself honours in js/app.js. One directory up: this module lives in js/core/.
+import { APP_CONFIG } from "../config.js";
 
-/** Desktop breakpoint. MUST match the `min-width` in css/layout/navigation.css. */
-const DESKTOP_QUERY = "(min-width: 1120px)";
+/** Desktop breakpoint. MUST match the `min-width` in css/layout/navigation.css
+ *  (1280px): below it the rail is replaced by the hamburger drawer, so the JS
+ *  active-section observer and click handling agree with the CSS. */
+const DESKTOP_QUERY = "(min-width: 1280px)";
 
 /** Used only to decide whether a scroll may animate. */
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -81,7 +88,10 @@ const HASH_LANDING_TIMEOUT_MS = 1500;
  */
 const HEADER_ACTIONS = Object.freeze({
   search: { label: "Search", icon: "search", event: "ui:open-search", shortcut: "Ctrl K" },
-  theme: { label: "Theme", icon: "palette", event: "ui:open-theme" }
+  theme: { label: "Theme", icon: "palette", event: "ui:open-theme" },
+  // PART 1 redesign: Data moves from the retired floating dock into this header
+  // group, so the JSON Manager stays reachable after the dock was removed.
+  data: { label: "Data", icon: "database", event: "ui:open-data" }
 });
 
 /**
@@ -469,7 +479,7 @@ export function initializeNavigation(sectionData, appContext) {
         // in-page click on the active item would look broken. Scroll manually
         // and keep the URL as it is.
         event.preventDefault();
-        section.scrollIntoView({ behavior: getMotionBehavior(), block: "start" });
+        smoothScrollTo(section, { behavior: getMotionBehavior() });
       }
       // Every other case is left to the browser: the hash is updated, the CSS
       // `scroll-behavior: smooth` and the section's scroll-margin-block-start
@@ -783,6 +793,10 @@ function renderHeaderActions(header, { config, bus, profile } = {}) {
     entries.push({ kind: "theme", ...HEADER_ACTIONS.theme });
   }
 
+  if (APP_CONFIG.features.jsonManager) {
+    entries.push({ kind: "data", ...HEADER_ACTIONS.data });
+  }
+
   const resume = normalizeResume(profile);
 
   if (resume) {
@@ -840,7 +854,11 @@ function renderHeaderActions(header, { config, bus, profile } = {}) {
       }
 
       const fallbackId =
-        entry.kind === "search" ? "global-search-trigger" : "theme-studio-trigger";
+        entry.kind === "search"
+          ? "global-search-trigger"
+          : entry.kind === "theme"
+            ? "theme-studio-trigger"
+            : "json-manager-trigger";
       const fallback = document.getElementById(fallbackId);
 
       if (fallback instanceof HTMLElement) {
@@ -1254,7 +1272,7 @@ function scheduleHashLanding({ sections, setActiveTarget, bus }) {
     }
 
     bus?.off?.("data:loaded", land);
-    section.scrollIntoView({ behavior: "auto", block: "start" });
+    smoothScrollTo(section, { behavior: "auto" });
     setActiveTarget(targetId);
   };
 
@@ -1340,7 +1358,7 @@ function createBackToTop(enabled) {
   };
 
   const onClick = () => {
-    window.scrollTo({ top: 0, behavior: getMotionBehavior() });
+    smoothScrollTo(0, { behavior: getMotionBehavior() });
 
     // Focus follows the scroll: a keyboard visitor who activated the control is
     // returned to the start of the content instead of to a button that is about

@@ -229,3 +229,51 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   PART 1 REDESIGN - scroll reveal and hero entrance
+   --------------------------------------------------------------------------
+   js/core/motion.js adds .reveal (and then .is-revealed); nothing in markup
+   carries these classes, so without JavaScript everything is visible. Only
+   transform and opacity animate. --reveal-delay is set per element by the
+   module to stagger a batch.
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 600ms var(--ease-emphasized) var(--reveal-delay, 0ms),
+    transform 600ms var(--ease-emphasized) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* The hero entrance rides the same classes; the module staggers its children
+   at ~110ms so the tagline, name, title, introduction, CTA, socials and the
+   profile panel arrive as one composition. */
+#profile .reveal {
+  transition-duration: 700ms;
+}
+
+/* Reduced motion: visible immediately, no translate, no transition. The
+   module also skips adding the classes entirely; this is the belt to the
+   module's braces (a late class add still cannot hide content). */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-revealed,
+  #profile .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-visual--static .hero-visual__fallback {
+    animation: none;
+  }
+}

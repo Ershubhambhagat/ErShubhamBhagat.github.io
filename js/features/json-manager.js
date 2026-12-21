@@ -1006,14 +1006,18 @@ export function initializeJsonManager(sectionData, appContext) {
     });
   }
 
-  const tool = addToolButton({
-    id: "json-manager-trigger",
-    label: "Data",
-    icon: "database",
-    onClick: openPanel
-  });
+  // PART 1 redesign: the floating dock is retired, so the manager opens from the
+  // header "Data" button (js/core/navigation.js emits ui:open-data) instead of
+  // its own fixed launcher. The bus subscription keeps the teardown symmetric:
+  // re-initialization unsubscribes the previous instance first.
+  const bus = appContext?.bus ?? null;
+  const offOpenRequest = typeof bus?.on === "function"
+    ? bus.on("ui:open-data", () => openPanel())
+    : null;
 
   teardownPrevious = () => {
-    tool.remove();
+    if (typeof offOpenRequest === "function") {
+      offOpenRequest();
+    }
   };
 }

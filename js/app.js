@@ -41,6 +41,11 @@ import {
   reportSectionError
 } from "./core/error-handler.js";
 import { initializeNavigation } from "./core/navigation.js";
+// PART 1 motion layer: one smooth-scroll loop, scroll reveals, hero 3D. Each
+// step is individually guarded below - a CDN failure must never blank the page.
+import { initSmoothScroll } from "./core/smooth-scroll.js";
+import { initMotion } from "./core/motion.js";
+import { initHeroScene } from "./effects/three-scene.js";
 
 /**
  * Section modules in contract order.
@@ -502,6 +507,27 @@ async function initializeApplication() {
     datasetFailures,
     appContext
   );
+
+  // 7b. Motion layer (PART 1 redesign): Lenis smooth scroll first (it owns the
+  //     single rAF loop), then the scroll-reveal classes, then the hero scene.
+  //     Every step degrades independently; none of them gates page content.
+  try {
+    await initSmoothScroll();
+  } catch (error) {
+    console.warn("[app] Smooth scroll unavailable, native scrolling stays:", error);
+  }
+
+  try {
+    initMotion();
+  } catch (error) {
+    console.warn("[app] Scroll reveals unavailable:", error);
+  }
+
+  try {
+    await initHeroScene();
+  } catch (error) {
+    console.warn("[app] Hero scene unavailable, CSS fallback stays:", error);
+  }
 
   // 8. Ready. The event is emitted after the sections rather than immediately
   //    after loading, so a module that subscribes while initializing still

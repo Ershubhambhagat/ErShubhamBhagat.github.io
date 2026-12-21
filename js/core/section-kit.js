@@ -740,35 +740,18 @@ export function renderSampleNotice(container, records) {
 /**
  * Returns the shared tools dock, creating it on first use.
  *
- * Why a document-level dock and not three buttons inside each feature mount:
- * #global-search-root, #theme-studio-root and #json-manager-root are siblings
- * of <main> with no shared chrome between them, so three independent fixed
- * buttons would overlap and their stacking order would depend on source order.
- * Each feature still renders its own panel inside its own mount; only the
- * launcher buttons share this container. The dock is removed again when its last
- * button is removed, and a feature switched off in APP_CONFIG never adds one.
+ * PART 1 REDESIGN (2026-12): the floating dock is retired. The brief requires a
+ * single location for Search / Theme / Data - the header utility group - and the
+ * bottom-right floating pills duplicated those three controls. The API is kept
+ * so every feature module keeps compiling and degrading gracefully: this now
+ * always returns null, addToolButton() answers with a no-op handle, and the
+ * features' own `bus.on("ui:open-*")` subscriptions are the only launch path.
+ * The header buttons in js/core/navigation.js emit exactly those events.
  *
- * @returns {HTMLElement|null}
+ * @returns {null}
  */
 export function ensureToolsDock() {
-  if (typeof document === "undefined" || !document.body) {
-    return null;
-  }
-
-  const existing = document.getElementById("tools-dock");
-
-  if (existing) {
-    return existing;
-  }
-
-  const dock = document.createElement("div");
-  dock.id = "tools-dock";
-  dock.className = "tools-dock";
-  dock.setAttribute("role", "group");
-  dock.setAttribute("aria-label", "Page tools");
-  document.body.append(dock);
-
-  return dock;
+  return null;
 }
 
 /**

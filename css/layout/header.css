@@ -51,30 +51,33 @@
    * The header must span the full viewport (its sticky background and its mobile
    * panel do), while its content has to start on the same vertical line as every
    * .container section. The max() does both: on narrow screens the --gutter
-   * wins; once the viewport is wider than --container-max the extra width is
-   * split evenly, exactly as `margin-inline: auto` would.
-   *
-   * A .container wrapper inside the header is not used because #site-navigation
-   * and #mobile-menu-toggle are pinned mount points and must stay direct
-   * children of header#site-header.
+   * wins; once the viewport is wider than --container-wide the extra width is
+   * split evenly, exactly as `margin-inline: auto` would. It reads
+   * --container-wide (not --container-max) so the brand lines up with the hero,
+   * which is the one section that uses the wider container.
    */
   padding-inline: max(
     var(--gutter),
-    calc((100% - var(--container-max)) / 2 + var(--gutter))
+    calc((100% - var(--container-wide)) / 2 + var(--gutter))
   );
 
-  /* Solid surface, not a translucent blur: a backdrop-filter repaint on every
-     scroll frame is the expensive thing on a low-end phone, and the dark palette
-     already separates #111319 from #08090c. */
+  /* Solid surface with a one-stop top highlight. A backdrop blur was rejected:
+     it repaints on every scroll frame and the palette already separates the bar
+     from the canvas. The inset line is what gives the bar an edge to catch the
+     hero's light. */
   background-color: var(--color-surface);
+  background-image: linear-gradient(180deg, var(--color-sheen), transparent 55%);
   border-block-end: 1px solid var(--color-border);
-  transition: box-shadow var(--transition-fast) var(--ease-standard);
+  transition: box-shadow var(--transition-normal) var(--ease-standard),
+    border-color var(--transition-normal) var(--ease-standard);
 }
 
 /* Applied by js/core/navigation.js once the page has moved a few pixels. The
-   shadow is the only change: a colour shift would fight Theme Studio. */
+   shadow and border are the only changes: a colour shift would fight Theme
+   Studio. */
 .site-header.is-scrolled {
-  box-shadow: var(--shadow-sm);
+  border-block-end-color: var(--color-border-strong);
+  box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.9);
 }
 
 /* ==========================================================================
@@ -93,18 +96,31 @@
   order: 1;
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-sm);
+  gap: 0.6rem;
   min-width: 0;
   max-width: 60%;
   flex-shrink: 1;
 
   font-family: var(--font-heading);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--color-text-primary);
   text-decoration: none;
+}
+
+/* The mark is a CSS-only monogram tile: the accent gradient, an inner hairline
+   and a small ink square. No image, no font icon, no extra request, and it
+   inherits both theme colours. Purely decorative, so it is a pseudo-element. */
+.site-brand::before {
+  content: "";
+  flex-shrink: 0;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 8px;
+  background-image: var(--gradient-accent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
 }
 
 .site-brand:hover {
@@ -215,14 +231,16 @@
    4. DESKTOP
    --------------------------------------------------------------------------
    The breakpoint matches DESKTOP_QUERY in js/core/navigation.js and the
-   min-width in css/layout/navigation.css. It is 1120px, not 1024px, because the
-   eleven configured labels plus the brand do not fit in a 1024px row without
-   shrinking the text below a comfortable size; between 1024px and 1119px the
-   header therefore keeps the mobile button. If items are removed from
-   navigation.json, this number can be lowered - all three places together.
+   min-width in css/layout/navigation.css. It is 1280px because that is the
+   first width at which the eleven configured labels, the brand and the action
+   cluster fit one row without shrinking the labels below 13px. The Part 1
+   audit measured the old 1120px row wrapping at 1280, 1440 and 1920; the row
+   is now a nowrap capsule (css/layout/navigation.css) and only appears where
+   it fits. If items are removed from navigation.json this can be lowered -
+   all three places together.
    ========================================================================== */
 
-@media (min-width: 1120px) {
+@media (min-width: 1280px) {
   .site-header {
     /* A single row means the brand and the link list can share the height. */
     gap: var(--spacing-md);
@@ -232,6 +250,16 @@
     /* At desktop widths the name is never truncated; the nav has its own
        available space and the flex row keeps the brand at its natural width. */
     max-width: none;
+    flex: 0 0 auto;
+    font-size: 0.9375rem;
+  }
+
+  /* PART 1 fix: the capsule used to overflow its flex box and slide under the
+     brand (measured at 1920px). min-inline-size: 0 lets the rail shrink, the
+     compressed capsule in navigation.css fits, and the rail can never paint
+     over the brand again. */
+  #site-navigation {
+    min-inline-size: 0;
   }
 
   /* The nav is the visible control above this width, so the button would be a
@@ -259,9 +287,13 @@
   order: 2;
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: 2px;
   margin-inline-start: auto;
   flex-shrink: 0;
+  padding: 3px;
+  background-color: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
 }
 
 .site-header__action {
@@ -269,24 +301,26 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  min-inline-size: 36px;
-  block-size: 36px;
-  padding-inline: 0.5rem;
+  min-inline-size: 32px;
+  block-size: 32px;
+  padding-inline: 0.55rem;
 
-  font-size: 0.8125rem;
+  font-size: var(--text-meta);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
   background-color: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
   text-decoration: none;
   transition: color var(--transition-fast) var(--ease-standard),
+    background-color var(--transition-fast) var(--ease-standard),
     border-color var(--transition-fast) var(--ease-standard);
 }
 
 .site-header__action:hover {
   color: var(--color-text-primary);
-  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
   text-decoration: none;
 }
 
@@ -301,23 +335,25 @@
 
 /* The menu button follows the actions on a narrow header; on desktop it is
    hidden and the actions take the last slot after the link list. */
-@media (max-width: 1119px) {
+@media (max-width: 1279px) {
   #mobile-menu-toggle {
     order: 3;
   }
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1280px) {
   .site-header__actions {
     order: 4;
     margin-inline-start: 0;
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1679px) {
   .site-header__action-label {
-    /* Visually hidden, still in the accessibility tree: aria-label already names
-       the button, and this keeps the row from growing. */
+    /* PART 1 redesign: eleven links + brand + three labelled utility buttons
+       cannot share one 1320px row, so the utility labels collapse to icons
+       below 1680px. aria-label keeps the accessible name; the labels return
+       on very wide screens where the row has room. */
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -327,9 +363,5 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
-  }
-
-  .site-header__action--resume {
-    padding-inline: var(--spacing-sm);
   }
 }

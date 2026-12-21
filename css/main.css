@@ -51,9 +51,9 @@ html {
 
 body {
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--text-body);
   font-weight: var(--font-weight-normal);
-  line-height: 1.65;
+  line-height: var(--leading-body);
   color: var(--color-text-primary);
   background-color: var(--color-background);
 
@@ -64,6 +64,21 @@ body {
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Page atmosphere. A single fixed layer of two very wide radial washes gives the
+   near-black canvas depth without a bitmap, a blur filter or a scroll listener.
+   It sits behind everything (z-index -1), ignores the pointer, and is painted
+   once: a fixed background is composited by the engine, not repainted per frame.
+   Theme Studio changes its colour because both stops come from tokens. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--gradient-hero);
+  opacity: 0.55;
 }
 
 /* Selection uses the brand fill so copied text looks intentional rather than
@@ -88,28 +103,29 @@ body {
 :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-heading);
   font-weight: var(--font-weight-semibold);
-  line-height: 1.18;
-  letter-spacing: -0.015em;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-heading);
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.25rem, 1.55rem + 2.9vw, 3.75rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-size: var(--text-h1);
+  line-height: 1.06;
+  letter-spacing: var(--tracking-display);
 }
 
 h2 {
-  font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.5rem);
+  font-size: var(--text-h2);
+  line-height: 1.1;
 }
 
 h3 {
-  font-size: clamp(1.375rem, 1.2rem + 0.9vw, 1.75rem);
+  font-size: var(--text-h3);
   line-height: 1.25;
 }
 
 h4 {
-  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  font-size: var(--text-h4);
   line-height: 1.3;
   letter-spacing: -0.008em;
 }
@@ -121,10 +137,10 @@ h5 {
 }
 
 h6 {
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   font-weight: var(--font-weight-bold);
   line-height: 1.4;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--color-text-muted);
 }
@@ -133,20 +149,21 @@ h6 {
    can use a visually smaller h1 without losing semantic order. */
 .display {
   font-family: var(--font-heading);
-  font-size: clamp(2.75rem, 1.6rem + 5vw, 5rem);
+  font-size: var(--text-display);
   font-weight: var(--font-weight-bold);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 0.98;
+  letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
 
-/* Small uppercase kicker used above section titles. */
+/* Small uppercase kicker used above section titles. Mono type is what makes it
+   read as a technical annotation rather than a second heading. */
 .eyebrow {
   display: inline-block;
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.14em;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-label);
   line-height: 1.4;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -154,7 +171,7 @@ h6 {
 
 /* Intro paragraph: one step above body size, secondary ink. */
 .lead {
-  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  font-size: var(--text-lead);
   line-height: 1.6;
   color: var(--color-text-secondary);
 }
@@ -285,8 +302,8 @@ a:hover {
    ========================================================================== */
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 /* Pointer users get no ring on mouse click; keyboard users always do. */
@@ -314,10 +331,16 @@ a:hover {
   padding-inline: var(--gutter);
 }
 
+/* The hero and the wide composition grids. Derived from --container-max, not a
+   second literal, so Theme Studio's content-width control still governs it. */
+.container--wide {
+  max-width: var(--container-wide);
+}
+
 /* For prose-heavy blocks (contact copy, importer help) where 1200px would be
    an unreadable line length. */
 .container--narrow {
-  max-width: 68ch;
+  max-width: var(--container-narrow);
 }
 
 /* Opt-in responsive grid for card collections. `min(100%, …)` prevents the
@@ -327,6 +350,9 @@ a:hover {
 .auto-grid {
   display: grid;
   gap: var(--spacing-lg);
+  /* PART 1 card rule: natural content height - no equal-height stretch across
+     a row. Cards in one row may end at different heights by design. */
+  align-items: start;
   grid-template-columns: repeat(
     auto-fit,
     minmax(min(100%, var(--auto-grid-min, 17rem)), 1fr)
@@ -356,6 +382,24 @@ a:hover {
   /* Direct hash loads (#projects) and navigation clicks both land below the
      sticky header instead of underneath it. */
   scroll-margin-block-start: calc(var(--header-height) + var(--spacing-md));
+
+  /* Drives the editorial number printed by .section__index. The counter lives
+     on the section so the number follows document order, not a hardcoded list. */
+  counter-increment: section;
+}
+
+/* The first section is the hero: it supplies its own top spacing and must not
+   push the header with a doubled rhythm. PART 1 brief: about 64px below the
+   72px header, about 80px above the next section. */
+#main-content > section:first-child {
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 5vw, 5rem);
+}
+
+/* A hairline between sections: the page reads as a sequence of chapters instead
+   of one continuous scroll. It is a border, not a shadow, so it costs nothing
+   on scroll. */
+#main-content > section + section {
+  border-block-start: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
 }
 
 /* An empty section must not leave a gap while its module has not rendered yet.
@@ -482,38 +526,112 @@ a:hover {
 
      section > .container.section__inner > .section__header + .section__body
 
-   The outer <section> keeps #main-content's rhythm (§ 7). The container caps the
-   line length and aligns the content with the header and footer. The header block
-   is owned here so eleven sections cannot drift apart typographically.
+   The header is an editorial masthead, not a label: a mono index in its own
+   rail, the title beside it, and the intro sitting at the right edge on wide
+   screens. Two columns of content in one right-aligned block would read as a
+   caption; a numbered rail reads as a sequence of chapters, which is what makes
+   eleven sections feel intentional instead of repeated.
 
-   A section without a title (the profile hero owns its own h1) simply has no
-   .section__header; the body still sits in the container.
+   The index number is generated by CSS `counter(section)` from the section's
+   document order (js/core/section-kit.js only supplies an empty, aria-hidden
+   span), so reordering sections in index.html renumbers them automatically.
    ========================================================================== */
 
 .section__header {
-  max-width: 68ch;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "index eyebrow"
+    "index title"
+    "index intro";
+  align-items: start;
+  column-gap: var(--spacing-md);
+  row-gap: var(--spacing-xs);
+  max-width: none;
   margin-block-end: var(--spacing-xl);
+  padding-block-start: var(--spacing-lg);
+  /* The rule that starts the chapter. It fades to the right so it reads as a
+     printed margin line rather than a table border. */
+  border-block-start: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-accent) 55%, transparent),
+    transparent 22%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 0;
+}
+
+.section__index {
+  grid-area: index;
+  min-inline-size: 2ch;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.section__index::before {
+  content: counter(section, decimal-leading-zero);
 }
 
 .section__eyebrow {
-  margin-block-end: var(--spacing-xs);
-  font-size: 0.8125rem;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.14em;
+  grid-area: eyebrow;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--color-text-muted);
 }
 
 .section__title {
+  grid-area: title;
   margin: 0;
+  max-width: 22ch;
+  font-size: var(--text-h2);
+  line-height: 1.08;
 }
 
 .section__intro {
+  grid-area: intro;
   margin-block-start: var(--spacing-sm);
-  max-width: 66ch;
-  font-size: 1.0625rem;
+  max-width: 58ch;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--color-text-secondary);
+}
+
+/* Editorial two-column masthead. 960px is where a 58ch intro and a 22ch title
+   fit side by side without either column dropping below ~280px. */
+@media (min-width: 960px) {
+  .section__header {
+    grid-template-columns: 3.25rem minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-areas:
+      "index eyebrow intro"
+      "index title intro";
+    column-gap: var(--spacing-xl);
+    row-gap: var(--spacing-sm);
+    align-items: end;
+    padding-block-start: var(--spacing-xl);
+    margin-block-end: var(--spacing-2xl);
+  }
+
+  .section__index {
+    align-self: start;
+    padding-block-start: 0.4rem;
+  }
+
+  .section__intro {
+    margin-block-start: 0;
+    padding-block-end: 0.35rem;
+    align-self: end;
+  }
 }
 
 /* ==========================================================================
@@ -747,10 +865,10 @@ a:hover {
 
 .card-grid {
   display: grid;
-  gap: var(--spacing-lg);
+  gap: clamp(var(--spacing-md), 2vw, var(--spacing-xl));
   grid-template-columns: repeat(
     auto-fill,
-    minmax(min(100%, 18rem), 1fr)
+    minmax(min(100%, 19rem), 1fr)
   );
 }
 
@@ -758,70 +876,89 @@ a:hover {
    16. TOOLS DOCK
    --------------------------------------------------------------------------
    The three cross-section features (search, theme, data) insert their launcher
-   buttons here (js/core/section-kit.js, ensureToolsDock). One fixed column at
-   the bottom-right keeps them from overlapping and leaves the bottom-left free
-   for #back-to-top (css/layout/footer.css).
+   buttons here (js/core/section-kit.js, ensureToolsDock). One panel in the
+   bottom-right corner, one back-to-top control in the bottom-left
+   (css/layout/footer.css): two floating controls in one corner would overlap
+   on a phone.
 
-   z-index: below the modal layer, above the page. The dock must never sit on top
-   of a dialog.
+   The dock is a single bordered surface now, not three loose pills. Three pills
+   of different widths produced a ragged left edge and competed with the page
+   content; one panel reads as application chrome and can be scanned as a group.
+   It never uses backdrop-filter: a translucent blur repaints on every scroll
+   frame, which is the expensive thing on a low-end phone.
    ========================================================================== */
 
 .tools-dock {
   position: fixed;
-  inset-block-end: var(--spacing-md);
+  inset-block-end: calc(var(--spacing-md) + env(safe-area-inset-bottom, 0px));
   inset-inline-end: var(--spacing-md);
-  z-index: 800;
+  z-index: var(--z-dock);
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: var(--spacing-xs);
+  align-items: stretch;
+  gap: 2px;
+  padding: 4px;
+  background-color: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .tools-dock__button {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-xs);
-  padding: 0.5rem 0.85rem;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  min-block-size: 36px;
+  padding: 0.35rem 0.7rem;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: var(--text-meta);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-  box-shadow: var(--shadow-md);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: color var(--transition-fast) var(--ease-standard),
+    background-color var(--transition-fast) var(--ease-standard),
     border-color var(--transition-fast) var(--ease-standard);
 }
 
 .tools-dock__button:hover {
   color: var(--color-text-primary);
-  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.tools-dock__button:active {
+  transform: translateY(1px);
 }
 
 .tools-dock__button svg {
   flex-shrink: 0;
+  color: var(--color-accent);
 }
 
 .tools-dock__shortcut {
+  margin-inline-start: auto;
   padding: 0.05rem 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--text-micro);
   color: var(--color-text-muted);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
 }
 
 @media (max-width: 599px) {
   .tools-dock {
-    /* Three stacked pills would cover a third of a phone screen; a single row
-       of icon buttons along the bottom-right is out of the reading column and
-       still thumb-reachable. */
+    /* One horizontal row of icon buttons along the bottom edge: out of the
+       reading column, still thumb-reachable, and short enough not to cover a
+       card footer. */
     flex-direction: row;
-    inset-block-end: var(--spacing-sm);
+    inset-block-end: calc(var(--spacing-sm) + env(safe-area-inset-bottom, 0px));
     inset-inline-end: var(--spacing-sm);
-    gap: 0.35rem;
+    gap: 2px;
+    border-radius: var(--radius-full);
   }
 
   .tools-dock__label,
@@ -830,12 +967,26 @@ a:hover {
   }
 
   .tools-dock__button {
-    padding: 0.6rem;
+    inline-size: 44px;
+    block-size: 44px;
+    min-block-size: 0;
+    padding: 0;
+    justify-content: center;
+    border-radius: var(--radius-full);
   }
 
   /* Keep the last line of the footer clear of the fixed row. */
   body {
-    padding-block-end: 4rem;
+    padding-block-end: 5rem;
+  }
+}
+
+/* A dock that would sit on top of the mobile drawer is hidden while the drawer
+   is open; the drawer is the only thing the visitor should interact with. */
+@media (max-width: 1279px) {
+  body:has(.site-header.is-menu-open) .tools-dock {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 

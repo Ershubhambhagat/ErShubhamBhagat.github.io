@@ -160,6 +160,17 @@ export const APP_CONFIG = Object.freeze({
     githubImporter: true,
 
     // The curated bookmarks section.
-    bookmarks: true
+    bookmarks: true,
+
+    // PART 1 motion layer: Lenis smooth scrolling (js/core/smooth-scroll.js).
+    // OFF by owner decision (2026-12-17): the glide made scrolling feel slow.
+    // The page now scrolls natively at full OS speed; the module stays in the
+    // repo unused, so flipping this back to true restores smoothing without
+    // any other change. Off also means no CDN request for lenis.
+    smoothScroll: false,
+
+    // PART 1 hero visual: the Three.js orbital core (js/effects/three-scene.js).
+    // Falls back to a static CSS orbital when WebGL or the CDN is unavailable.
+    heroScene: true
   })
 });

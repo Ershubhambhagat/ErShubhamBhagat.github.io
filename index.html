@@ -356,7 +356,24 @@
   this file runs script, and no inline script is used, so a strict
   Content-Security-Policy added later will not need unsafe-inline for the shell.
 -->
-<script type="module" src="./js/app.js"></script>
+    <!--
+      PART 1 redesign: version-pinned CDN libraries behind an import map.
+        three 0.160.0 - the hero orbital scene (js/effects/three-scene.js)
+        lenis  1.1.14 - the single smooth-scroll loop (js/core/smooth-scroll.js)
+      Both are imported dynamically and both degrade: no WebGL or a blocked CDN
+      leaves the page fully functional with the CSS fallback and native scroll.
+      Pinned versions, never "latest", per the brief.
+    -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.mjs"
+      }
+    }
+    </script>
+    <script type="module" src="./js/app.js"></script>
 
 </body>
 </html>
